@@ -54,10 +54,18 @@ function cistHtml(h) {
 }
 const adresaOd = (s) => tekst(s, 80).toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'dj').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+const nula = (db) => db.batch([db.prepare('DELETE FROM dogadjaji'), db.prepare('DELETE FROM posetioci'), db.prepare('UPDATE tekstovi SET citanja = 0')]);
+
 export async function onRequest({ request, env, params }) {
   const db = env.DB;
   if (!db) return greska('Baza nije povezana. U Cloudflare-u dodajte D1 vezu pod imenom DB.', 503);
-  if (!spremno) { await db.batch(TABELE.map((s) => db.prepare(s))); spremno = true; }
+  if (!spremno) {
+    await db.batch(TABELE.map((s) => db.prepare(s)));
+    // jednokratno vraćanje brojača na nulu, na zahtev vlasnika 31.12.2026.
+    const prvi = await db.prepare(`INSERT OR IGNORE INTO podesavanja (k, v) VALUES ('nula-2026-12-31', '1')`).run();
+    if (prvi.meta.changes === 1) await nula(db);
+    spremno = true;
+  }
   const put = (params.p || []).join('/'), m = request.method, url = new URL(request.url);
   if (m !== 'GET') {
     const izvor = request.headers.get('origin');
@@ -153,6 +161,7 @@ export async function onRequest({ request, env, params }) {
     if (upiti.length) await db.batch(upiti);
     return json({ ok: true, sacuvano: upiti.length });
   }
+  if (put === 'statistika' && m === 'POST') { if (telo.nula !== true) return greska('Neispravan zahtev.'); await nula(db); return json({ ok: true }); }
   if (put === 'statistika' && m === 'GET') {
     const d8 = /^\d{4}-\d\d-\d\d$/;
     let od = url.searchParams.get('od'), kraj = url.searchParams.get('do');

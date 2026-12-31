@@ -274,6 +274,9 @@
       var odjava = el('button', { type: 'button', className: 'cms-malo', text: 'Odjavite se' });
       odjava.addEventListener('click', function () { api('odjava', {}).then(function () { try { localStorage.removeItem('rb-admin'); } catch (e) {} cmsUlaz(); }); });
       g('cms-sacuvaj').before(odjava);
+      var nula = el('button', { type: 'button', className: 'cms-malo', text: 'Vratite brojače na nulu' });
+      nula.addEventListener('click', function () { if (confirm('Obrisati sve dosadašnje brojeve posećenosti? Ovo se ne može vratiti.')) api('statistika', { nula: true }).then(function () { RB.cms.otvori('posecenost'); }); });
+      var traka = document.querySelector('.mer-traka'); if (traka) traka.prepend(nula);
       var ruta = function () { var s = stranaSada(); if (s === 'cms') cmsUlaz(); else javi('p', s); if (s === 'clanak') clanak(); };
       window.addEventListener('hashchange', ruta); ruta();
     }
