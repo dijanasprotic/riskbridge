@@ -13,6 +13,7 @@ const TABELE = [
   `CREATE TABLE IF NOT EXISTS prilozi (id INTEGER PRIMARY KEY AUTOINCREMENT, zahtev INTEGER, ime TEXT, vrsta TEXT, sadrzaj BLOB)`,
 ];
 let spremno = false;
+const OTISAK_ALATA = '8ab449ce597ec678ad7d6ffc463f48fa5ad03ada91c6faa1955d4ce1331a1740';
 const STRANE = ['pocetna', 'potrazivanja', 'osiguranja', 'steta', 'imovina', 'masine', 'kasko', 'ao', 'prevoz', 'nezgoda', 'zdravstveno', 'odgovornost', 'blog', 'clanak'];
 const ROBOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python|facebookexternalhit/i;
 
@@ -119,6 +120,17 @@ export async function onRequest({ request, env, params }) {
     }
     await db.prepare(`INSERT INTO dogadjaji (dan, tip, strana, n) VALUES (?, 'z', ?, 1) ON CONFLICT (dan, tip, strana) DO UPDATE SET n = n + 1`).bind(danas(), sa).run();
     return json({ ok: true, preskoceno });
+  }
+
+  // ---------- veza sa internim alatom ----------
+  // Alat povlači nove zahteve sa ključem koji se ne čuva ovde: u kodu je samo njegov otisak, iz koga se ključ ne može dobiti.
+  if (put === 'izvoz' && m === 'GET') {
+    const k = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get('authorization') || '');
+    if (!k || (await sha(k[1])) !== OTISAK_ALATA) return greska('Nepoznata adresa.', 404);
+    const posle = Math.max(0, parseInt(url.searchParams.get('posle'), 10) || 0);
+    const z = await db.prepare('SELECT id, kad, mb, email, telefon, vrsta, poruka, sa_strane FROM zahtevi WHERE id > ? ORDER BY id LIMIT 40').bind(posle).all();
+    const p = await db.prepare('SELECT zahtev, ime FROM prilozi WHERE zahtev > ? ORDER BY id').bind(posle).all();
+    return json({ zahtevi: z.results.map((r) => ({ ...r, dokumenti: p.results.filter((x) => x.zahtev === r.id).map((x) => x.ime) })) });
   }
 
   // ---------- prijava ----------
