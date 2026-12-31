@@ -154,11 +154,15 @@ export async function onRequest({ request, env, params }) {
     return json({ ok: true, sacuvano: upiti.length });
   }
   if (put === 'statistika' && m === 'GET') {
-    const dana = [7, 30, 90].indexOf(+url.searchParams.get('dana')) >= 0 ? +url.searchParams.get('dana') : 30, od = danas(dana - 1);
-    await db.batch([db.prepare('DELETE FROM posetioci WHERE dan < ?').bind(danas(100)), db.prepare('DELETE FROM pokusaji WHERE kad < ?').bind(Date.now() - 864e5)]);
-    const d = await db.prepare('SELECT tip, strana, SUM(n) AS n FROM dogadjaji WHERE dan >= ? GROUP BY tip, strana').bind(od).all();
-    const p = await db.prepare('SELECT COUNT(DISTINCT h) AS n FROM posetioci WHERE dan >= ?').bind(od).first();
-    return json({ dana, posetioci: p.n, dogadjaji: d.results });
+    const d8 = /^\d{4}-\d\d-\d\d$/;
+    let od = url.searchParams.get('od'), kraj = url.searchParams.get('do');
+    if (!d8.test(od || '')) od = danas(29);
+    if (!d8.test(kraj || '')) kraj = danas();
+    if (od > kraj) [od, kraj] = [kraj, od];
+    await db.batch([db.prepare('DELETE FROM posetioci WHERE dan < ?').bind(danas(400)), db.prepare('DELETE FROM pokusaji WHERE kad < ?').bind(Date.now() - 864e5)]);
+    const d = await db.prepare('SELECT tip, strana, SUM(n) AS n FROM dogadjaji WHERE dan >= ? AND dan <= ? GROUP BY tip, strana').bind(od, kraj).all();
+    const p = await db.prepare('SELECT COUNT(DISTINCT h) AS n FROM posetioci WHERE dan >= ? AND dan <= ?').bind(od, kraj).first();
+    return json({ od, do: kraj, posetioci: p.n, dogadjaji: d.results });
   }
   if (put === 'tekstovi' && m === 'GET') {
     if (url.searchParams.get('id')) return json(await db.prepare('SELECT * FROM tekstovi WHERE id = ?').bind(+url.searchParams.get('id')).first() || {});

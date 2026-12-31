@@ -570,7 +570,7 @@
   <div class="cms-desno">
     <p class="ured-poruka" id="u-poruka" hidden></p>
     <div data-panel="posecenost">
-      <div class="mer-traka"><p class="mer-primer"><b>Primer podataka.</b> Pravi brojevi počinju da se beleže kad sajt bude javan.</p><div class="mer-period" role="group" aria-label="Period"><button type="button" data-dana="7">7 dana</button><button type="button" data-dana="30" class="tu">30 dana</button><button type="button" data-dana="90">90 dana</button></div></div>
+      <div class="mer-traka"><p class="mer-primer"><b>Primer podataka.</b> Pravi brojevi počinju da se beleže kad sajt bude javan.</p><div class="mer-period" role="group" aria-label="Period"><label>Od <input type="date" id="mer-od"></label><label>Do <input type="date" id="mer-do"></label></div></div>
       <div class="mer-kartice" id="mer-kartice"></div>
       <div class="cms-kutija"><h2>Posećenost po stranama</h2><p class="cms-uput">Broj otvaranja svake strane i koliki je to deo ukupnih poseta.</p><div class="mer-lista" id="mer-strane"></div></div>
       <div class="cms-kutija"><h2>Kalkulatori, po osiguranju</h2><p class="cms-uput">Koliko posetilaca je otvorilo stranu, koliko ih je promenilo bar jedan iznos u kalkulatoru i koliko ih je posle toga zatražilo procenu.</p><div class="mer-tabela"><table><thead><tr><th>Kalkulator</th><th>Otvorilo stranu</th><th>Probalo kalkulator</th><th>Udeo</th><th>Zatražilo procenu</th></tr></thead><tbody id="mer-kalk"></tbody></table></div></div>
@@ -608,15 +608,16 @@
   </aside>
 </div></div>
     <div data-panel="seo" hidden>
+      <p class="cms-uput" style="margin:0">Opis vide pretraživači. Kontakt podaci se prikazuju u dnu svake strane čim ih upišete i sačuvate.</p>
       <div class="cms-kutija"><h2>Adresa i osnovni podaci</h2>
-        <label class="ured-polje"><span>Adresa sajta</span><input type="text" value="https://riskbridge.rs"><small>Menja se na jednom mestu, a sajt je koristi u linkovima, mapi sajta i podacima za pretraživače.</small></label>
+        
         <label class="ured-polje"><span>Naziv sajta</span><input type="text" value="Risk Bridge"></label>
         <label class="ured-polje"><span>Opis sajta za pretraživače</span><textarea rows="3">Osiguranje potraživanja za firme i besplatna procena rizika: koliko bi vas koštao kupac koji ne plati.</textarea></label>
       </div>
       <div class="cms-kutija"><h2>Kontakt i obavezni podaci</h2>
         <label class="ured-polje"><span>Zastupnik u osiguranju</span><input type="text" placeholder="Ime i prezime"></label>
         <label class="ured-polje"><span>Osiguravajuća društva</span><input type="text" placeholder="Nazivi društava koja zastupate"></label>
-        <label class="ured-polje"><span>E-pošta na koju stižu zahtevi</span><input type="text" placeholder="adresa@riskbridge.rs"></label>
+        <label class="ured-polje"><span>E-pošta za kontakt</span><input type="text" placeholder="adresa@riskbridge.rs"></label>
         <label class="ured-polje"><span>Telefon</span><input type="text"></label>
       </div>
     </div>

@@ -208,7 +208,20 @@
       }) : [el('p', { className: 'cms-uput', text: 'Još nema zahteva. Kada neko pošalje formu za procenu, pojaviće se ovde.' })]);
     }).catch(function (x) { k.textContent = x.message; });
   }
-  function osvezi() { return api('sadrzaj').then(function (s) { izmene = s.izmene; try { localStorage.setItem('rb-izmene', JSON.stringify(izmene)); } catch (e) {} primeni(izmene); blog(s.tekstovi); }); }
+  var seoPolja = function () { return [].slice.call(document.querySelectorAll('[data-panel="seo"] input, [data-panel="seo"] textarea')); };
+  function seoPrimeni() { // polja: 0 naziv, 1 opis, 2 zastupnik, 3 društva, 4 e-pošta, 5 telefon
+    var p = seoPolja().map(function (x) { return x.value.trim(); }), opis = document.querySelector('meta[name="description"]'), d = document.querySelector('.dno'), red = d.querySelector('.dno-podaci');
+    if (opis && p[1] && stranaSada() !== 'clanak') opis.content = p[1];
+    var delovi = [];
+    if (p[2]) delovi.push('Zastupnik u osiguranju: ' + p[2]);
+    if (p[3]) delovi.push('Osiguravajuća društva: ' + p[3]);
+    if (!red) { red = el('p', { className: 'dno-podaci' }); var zadnji = d.querySelectorAll('p'); zadnji = zadnji[zadnji.length - 1]; if (zadnji) zadnji.after(red); else d.appendChild(red); }
+    red.replaceChildren.apply(red, delovi.length ? [delovi.join('  ·  ')] : []);
+    if (p[4]) { if (red.childNodes.length) red.appendChild(document.createTextNode('  ·  ')); red.appendChild(el('a', { href: 'mailto:' + p[4], text: p[4] })); }
+    if (p[5]) { if (red.childNodes.length) red.appendChild(document.createTextNode('  ·  ')); red.appendChild(el('a', { href: 'tel:' + p[5].replace(/[^\d+]/g, ''), text: p[5] })); }
+    red.hidden = !red.childNodes.length;
+  }
+  function osvezi() { return api('sadrzaj').then(function (s) { izmene = s.izmene; try { localStorage.setItem('rb-izmene', JSON.stringify(izmene)); } catch (e) {} primeni(izmene); seoPrimeni(); blog(s.tekstovi); }); }
 
   window.RB = {
     cms: null,
@@ -223,9 +236,9 @@
       api('sadrzaj', { izmene: naCekanju }).then(function () { naCekanju = {}; g('cms-sacuvaj').classList.remove('ima'); poruka('Izmene su sačuvane i vide se na sajtu.'); return osvezi(); })
         .catch(function (x) { poruka(x.message); });
     },
-    stat: function (dana, uradi) {
+    stat: function (pr, uradi) {
       if (!admin()) return;
-      api('statistika?dana=' + dana).then(function (r) {
+      api('statistika?od=' + pr.od + '&do=' + pr.do).then(function (r) {
         var b = { p: {}, k: {}, z: {} }, zahtevi = 0;
         r.dogadjaji.forEach(function (d) { var s = d.strana === 'clanak' && d.tip === 'p' ? 'blog' : d.strana; b[d.tip][s] = (b[d.tip][s] || 0) + d.n; if (d.tip === 'z') zahtevi += d.n; });
         uradi({ pravi: true, posetioci: r.posetioci, zahtevi: zahtevi,
@@ -246,6 +259,7 @@
     },
     start: function () {
       document.querySelectorAll('main[data-view]').forEach(function (m) { if (IMENA[m.dataset.view] && m.dataset.view !== 'blog') obelezi(m.dataset.view, m, m.dataset.view === 'pocetna' ? '.upit' : null); });
+      seoPolja().forEach(function (u, i) { u.__o = u.value; u.__k = 'seo|' + i; polja[u.__k] = u; u.addEventListener('input', function (e) { if (e.isTrusted) { RB.izmena(u, u.value); g('cms-sacuvaj').classList.add('ima'); } }); });
       obelezi('forma', document.querySelector('.upit')); obelezi('meni', document.querySelector('.vrh')); obelezi('dno', document.querySelector('.dno'));
       try { izmene = JSON.parse(localStorage.getItem('rb-izmene') || '{}'); primeni(izmene); } catch (e) {}
       tekstPolja({}); var pr = document.querySelector('.mer-primer'); if (pr) pr.remove();

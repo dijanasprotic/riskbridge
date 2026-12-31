@@ -195,7 +195,7 @@
           if (preskoci(c)) continue;
           (function (cvor) {
             var rod = cvor.parentElement, vr = VRSTA[rod.tagName] || 'Tekst', tekst = cvor.nodeValue.replace(/\s+/g, ' ').trim();
-            var l = document.createElement('label'), s = document.createElement('span'), u = document.createElement(tekst.length > 60 ? 'textarea' : 'input');
+            var l = document.createElement('label'), s = document.createElement('span'), u = document.createElement(tekst.length > 34 ? 'textarea' : 'input');
             l.className = 'ured-polje'; s.textContent = vr; u.value = tekst;
             if (u.tagName === 'TEXTAREA') u.rows = Math.min(6, Math.ceil(tekst.length / 80) + 1); else u.type = 'text';
             u.addEventListener('input', function () { cvor.nodeValue = u.value; gid('cms-sacuvaj').classList.add('ima'); if (window.RB) RB.izmena(cvor, u.value); });
@@ -216,10 +216,17 @@
       sum.firstChild.textContent = naslovOdeljka;
       return okvir;
     };
-    var puniStranu = function (odeljci, uput) {
-      var kutija = gid('cms-polja'); kutija.replaceChildren();
+    var puniStranu = function (odeljci, uput, dugme, koji) {
+      var kutija = gid('cms-polja'), pod = document.createElement('div'), n = 0;
+      kutija.replaceChildren(); pod.className = 'cms-pod';
       gid('cms-strana-uput').textContent = uput;
-      odeljci.forEach(function (o, i) { var d = napraviPolja(o[1], o[0]); if (d) { if (!kutija.children.length) d.open = true; kutija.appendChild(d); } });
+      odeljci.forEach(function (o) {
+        var d = napraviPolja(o[1], o[0]); if (!d) return;
+        var b = document.createElement('button'); b.type = 'button'; b.dataset.o = n; b.textContent = o[0];
+        if (n === (koji || 0)) { b.className = 'tu'; d.open = true; kutija.appendChild(d); }
+        pod.appendChild(b); n++;
+      });
+      if (n > 1) dugme.after(pod);
     };
     var odeljciStrane = function (v) {
       var m = document.querySelector('main[data-view="' + v + '"]'), izlaz = [];
@@ -234,13 +241,21 @@
       strane: [['Početna', 1284], ['Osiguranje potraživanja', 612], ['Kasko', 341], ['Imovina', 298], ['Ostala osiguranja, pregled', 203], ['Autoodgovornost', 187], ['Blog', 176], ['Posle štete', 152], ['Odgovornost iz delatnosti', 143], ['Prevoz robe', 121], ['Nezgoda zaposlenih', 96], ['Mašine i oprema', 88], ['Dobrovoljno zdravstveno', 84]],
       kalk: [['Početna: kupac koji ne plati', 1284, 402, 31], ['Potraživanja', 612, 268, 24], ['Kasko', 341, 171, 9], ['Imovina', 298, 122, 8], ['Autoodgovornost', 187, 58, 2], ['Odgovornost iz delatnosti', 143, 49, 3], ['Prevoz robe', 121, 44, 2], ['Nezgoda zaposlenih', 96, 31, 1], ['Mašine i oprema', 88, 27, 1], ['Dobrovoljno zdravstveno', 84, 22, 1]]
     };
-    var crtajMerenje = function (dana, stiglo) {
-      if (window.RB && !stiglo) return RB.stat(dana, function (p) { PODACI = p; crtajMerenje(dana, true); });
-      var k = PODACI.pravi ? 1 : dana === 7 ? 0.24 : dana === 90 ? 2.8 : 1, r = function (n) { return Math.round(n * k); };
+    var dan = function (pre) { var d = new Date(Date.now() - pre * 864e5); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    gid('mer-od').value = dan(29); gid('mer-do').value = dan(0); gid('mer-od').max = gid('mer-do').max = dan(0);
+    var period = function () {
+      var o = gid('mer-od').value || dan(29), d = gid('mer-do').value || dan(0), x;
+      if (o > d) { x = o; o = d; d = x; }
+      return { od: o, do: d, dana: Math.round((new Date(d) - new Date(o)) / 864e5) + 1 };
+    };
+    var crtajMerenje = function (stiglo) {
+      var pr = period(), dana = pr.dana;
+      if (window.RB && stiglo !== true) return RB.stat(pr, function (p) { PODACI = p; crtajMerenje(true); });
+      var k = PODACI.pravi ? 1 : dana / 30, r = function (n) { return Math.round(n * k); };
       var ukupno = PODACI.strane.reduce(function (a, x) { return a + r(x[1]); }, 0);
       var probalo = PODACI.kalk.reduce(function (a, x) { return a + r(x[2]); }, 0), zahtevi = PODACI.pravi ? PODACI.zahtevi : PODACI.kalk.reduce(function (a, x) { return a + r(x[3]); }, 0);
       var kart = function (n, v, o) { return '<div><span>' + n + '</span><strong>' + v + '</strong><small>' + o + '</small></div>'; };
-      gid('mer-kartice').innerHTML = kart('Posete ukupno', broj(ukupno), 'otvaranja strana za ' + dana + ' dana') + kart('Posetioci', broj(PODACI.pravi ? PODACI.posetioci : ukupno * 0.46), 'različitih ljudi') +
+      gid('mer-kartice').innerHTML = kart('Posete ukupno', broj(ukupno), 'otvaranja strana, ' + dana + (dana % 10 === 1 && dana !== 11 ? ' dan' : ' dana')) + kart('Posetioci', broj(PODACI.pravi ? PODACI.posetioci : ukupno * 0.46), 'različitih ljudi') +
         kart('Probali kalkulator', broj(probalo), 'promenili bar jedan iznos') + kart('Zahtevi za procenu', broj(zahtevi), 'poslate forme');
       var naj = Math.max(1, r(PODACI.strane[0][1]));
       gid('mer-strane').innerHTML = PODACI.strane.map(function (x) {
@@ -252,33 +267,31 @@
         return '<tr><td>' + x[0] + '</td><td>' + broj(a) + '</td><td><b>' + broj(b) + '</b></td><td><span class="mer-udeo"><i><u style="width:' + u + '%"></u></i>' + u + '%</span></td><td>' + broj(r(x[3])) + '</td></tr>';
       }).join('');
     };
-    document.querySelector('.mer-period').addEventListener('click', function (e) {
-      var d = e.target.closest('button'); if (!d) return;
-      this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('tu', x === d); });
-      crtajMerenje(+d.dataset.dana);
-    });
-    var otvori = function (p) {
+    ['mer-od', 'mer-do'].forEach(function (id) { gid(id).addEventListener('change', function () { crtajMerenje(); }); });
+    var sada = 'posecenost';
+    var otvori = function (p, koji) {
+      var stariPod = cmsMeni.querySelector('.cms-pod'); if (stariPod) stariPod.remove(); sada = p;
       cmsMeni.querySelectorAll('button').forEach(function (d) { d.classList.toggle('tu', d.dataset.p === p); });
       var dugme = cmsMeni.querySelector('button[data-p="' + p + '"]'), panel = p, pogled = gid('cms-pogledaj');
       gid('cms-naslov').textContent = dugme.textContent;
       pogled.hidden = true;
       if (p.indexOf('s:') === 0) {
         var v = p.slice(2); panel = 'strana';
-        puniStranu(odeljciStrane(v), 'Svi tekstovi ove strane, odeljak po odeljak. Izmena se odmah vidi na strani.');
+        puniStranu(odeljciStrane(v), 'Levo izaberite deo strane, a ovde menjate njegove tekstove. Izmena se odmah vidi na strani.', dugme, koji);
         pogled.hidden = false; pogled.href = '#' + v;
       } else if (p === 'forma') {
         panel = 'strana';
-        puniStranu([['Forma za procenu', [document.querySelector('.upit')]]], 'Naslov, prateći tekst, natpisi polja i dugme forme za procenu.');
+        puniStranu([['Forma za procenu', [document.querySelector('.upit')]]], 'Naslov, prateći tekst, natpisi polja i dugme forme za procenu.', dugme, koji);
         pogled.hidden = false; pogled.href = '#zahtev';
       } else if (p === 'meni') {
         panel = 'strana';
-        puniStranu([['Glavni meni', [document.querySelector('.vrh')]], ['Dno strane', [document.querySelector('.dno')]]], 'Stavke menija i tekstovi u dnu svake strane.');
+        puniStranu([['Glavni meni', [document.querySelector('.vrh')]], ['Dno strane', [document.querySelector('.dno')]]], 'Stavke menija i tekstovi u dnu svake strane.', dugme, koji);
       }
-      if (p === 'posecenost' && window.RB) crtajMerenje(+document.querySelector('.mer-period .tu').dataset.dana);
+      if (p === 'posecenost' && window.RB) crtajMerenje();
       document.querySelectorAll('[data-panel]').forEach(function (x) { x.hidden = x.dataset.panel !== panel; });
       gid('u-poruka').hidden = true;
     };
-    cmsMeni.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) { otvori(d.dataset.p); if (window.innerWidth < 900) document.querySelector('.cms-desno').scrollIntoView(); } });
+    cmsMeni.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) { if (d.dataset.o != null) otvori(sada, +d.dataset.o); else otvori(d.dataset.p); if (window.innerWidth < 900) document.querySelector('.cms-desno').scrollIntoView(); } });
     gid('cms-sacuvaj').addEventListener('click', function () {
       if (window.RB) return RB.sacuvaj();
       var p = gid('u-poruka'); p.hidden = false; this.classList.remove('ima');
@@ -286,7 +299,7 @@
       p.scrollIntoView({ block: 'center' });
     });
     if (window.RB) RB.cms = { otvori: otvori };
-    crtajMerenje(30); otvori('posecenost');
+    crtajMerenje(); otvori('posecenost');
   }
 
   // prilozi: spisak izabranih dokumenata, sa uklanjanjem
