@@ -378,9 +378,34 @@ main > .cms-okvir { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr)
 /* posećenost */
 .mer-traka { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
 .mer-primer { margin: 0; padding: .5rem .9rem; background: var(--zuta-blago); border-radius: 10px; font-size: .9rem; }
-.mer-period { display: flex; flex-wrap: wrap; gap: .3rem; background: var(--papir); border: 1px solid var(--crta); border-radius: 14px; padding: .3rem .5rem; }
-.mer-period label { display: flex; align-items: center; gap: .45rem; font-weight: 600; font-size: .88rem; padding: .15rem .4rem; }
-.mer-period input { font: 600 .9rem var(--broj); color: var(--tekst); background: var(--pod); border: 1px solid var(--crta); border-radius: 9px; padding: .3rem .5rem; }
+.mer-period { position: relative; }
+.mer-opseg { display: inline-flex; align-items: center; gap: .6rem; font: 600 .95rem var(--sans); color: var(--tekst); background: var(--papir); border: 1px solid var(--crta); border-radius: 12px; padding: .6rem 1rem; cursor: pointer; }
+.mer-opseg::before { content: ""; width: 1.05rem; height: 1.05rem; border: 2px solid var(--zelena); border-top-width: 5px; border-radius: 4px; flex: none; }
+.mer-opseg:hover, .mer-opseg[aria-expanded="true"] { border-color: var(--tekst); }
+.mer-kal { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 20; width: min(23rem, calc(100vw - 2.5rem)); background: var(--papir); border: 1px solid var(--crta); border-radius: 18px; box-shadow: 0 18px 50px rgba(14, 42, 32, .22); overflow: hidden; }
+.mk-vrh { padding: 1rem; background: var(--pod); border-bottom: 1px solid var(--crta); }
+.mk-polja { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.mk-polja span { background: var(--papir); border: 1px solid var(--crta); border-radius: 10px; padding: .4rem .7rem; font: 600 .86rem var(--sans); }
+.mk-polja span.tu { border-color: var(--zelena); box-shadow: 0 0 0 2px var(--menta); }
+.mk-polja small { display: block; font: 600 .66rem var(--broj); letter-spacing: .08em; text-transform: uppercase; color: var(--sivo); }
+.mk-dugmad { display: flex; justify-content: center; gap: .5rem; margin-top: .8rem; }
+.mk-dugmad .dugme { padding: .5rem 1.2rem; font-size: .92rem; }
+.mk-mesec { display: flex; align-items: center; justify-content: space-between; padding: .9rem 1rem .3rem; }
+.mk-mesec b { font: 800 1.05rem var(--naslov); }
+.mk-mesec button { width: 2.3rem; height: 2.3rem; font-size: 1.3rem; line-height: 1; color: var(--tekst); background: var(--papir); border: 1px solid var(--crta); border-radius: 10px; cursor: pointer; }
+.mk-mesec button:disabled { opacity: .3; cursor: default; }
+.mk-mreza { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: .3rem .8rem 1rem; text-align: center; }
+.mk-mreza i { font: 600 .74rem var(--sans); color: var(--sivo); padding: .4rem 0; }
+.mk-mreza button { position: relative; aspect-ratio: 1; font: 500 .95rem var(--broj); color: var(--tekst); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.mk-mreza button:hover { background: var(--pod); }
+.mk-mreza button.u { background: var(--menta); border-radius: 0; }
+.mk-mreza button.kraj { background: var(--noc); color: #fff; font-weight: 700; }
+.mk-mreza button.danas::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--zuta); }
+.mk-mreza button:disabled { opacity: .28; cursor: default; background: none; }
+.mk-brzo { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; padding: 1rem; background: var(--pod); border-top: 1px solid var(--crta); }
+.mk-brzo button { font: 600 .86rem var(--sans); color: var(--tekst); background: var(--papir); border: 1px solid var(--crta); border-radius: 10px; padding: .55rem .4rem; cursor: pointer; }
+.mk-brzo button:hover { border-color: var(--tekst); }
+@media (max-width: 900px) { .mer-kal { left: 0; right: auto; } .mer-period, .mer-opseg { width: 100%; } }
 .cms-pod { margin: .15rem 0 .5rem .8rem; padding-left: .35rem; border-left: 2px solid rgba(255, 255, 255, .18); }
 .cms-meni .cms-pod button { font-size: .86rem; padding: .36rem .6rem; color: var(--na-noci-tiho); }
 .cms-meni .cms-pod button.tu { background: rgba(255, 210, 63, .16); color: var(--zuta); font-weight: 600; }

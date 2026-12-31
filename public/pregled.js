@@ -242,7 +242,7 @@
       kalk: [['Početna: kupac koji ne plati', 1284, 402, 31], ['Potraživanja', 612, 268, 24], ['Kasko', 341, 171, 9], ['Imovina', 298, 122, 8], ['Autoodgovornost', 187, 58, 2], ['Odgovornost iz delatnosti', 143, 49, 3], ['Prevoz robe', 121, 44, 2], ['Nezgoda zaposlenih', 96, 31, 1], ['Mašine i oprema', 88, 27, 1], ['Dobrovoljno zdravstveno', 84, 22, 1]]
     };
     var dan = function (pre) { var d = new Date(Date.now() - pre * 864e5); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
-    gid('mer-od').value = dan(29); gid('mer-do').value = dan(0); gid('mer-od').max = gid('mer-do').max = dan(0);
+    gid('mer-od').value = dan(29); gid('mer-do').value = dan(0);
     var period = function () {
       var o = gid('mer-od').value || dan(29), d = gid('mer-do').value || dan(0), x;
       if (o > d) { x = o; o = d; d = x; }
@@ -267,7 +267,56 @@
         return '<tr><td>' + x[0] + '</td><td>' + broj(a) + '</td><td><b>' + broj(b) + '</b></td><td><span class="mer-udeo"><i><u style="width:' + u + '%"></u></i>' + u + '%</span></td><td>' + broj(r(x[3])) + '</td></tr>';
       }).join('');
     };
-    ['mer-od', 'mer-do'].forEach(function (id) { gid(id).addEventListener('change', function () { crtajMerenje(); }); });
+    // kalendar za izbor perioda
+    (function () {
+      var MES = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
+      var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+      var dat = function (s) { var x = s.split('-'); return new Date(+x[0], +x[1] - 1, +x[2]); };
+      var lepo = function (s) { var d = dat(s); return d.getDate() + '. ' + MES[d.getMonth()] + ' ' + d.getFullYear() + '.'; };
+      var pomak = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d; };
+      var kal = gid('mer-kal'), otv = gid('mer-otvori'), a, b, korak = 0, god, mes;
+      var natpis = function () { otv.textContent = lepo(gid('mer-od').value) + ' \u2013 ' + lepo(gid('mer-do').value); };
+      var BRZO = [
+        ['Danas', function () { return [pomak(0), pomak(0)]; }], ['Juče', function () { return [pomak(-1), pomak(-1)]; }],
+        ['Ova nedelja', function () { var d = pomak(0); return [pomak(-((d.getDay() + 6) % 7)), d]; }],
+        ['Prošla nedelja', function () { var p = (pomak(0).getDay() + 6) % 7; return [pomak(-p - 7), pomak(-p - 1)]; }],
+        ['Ovaj mesec', function () { var d = pomak(0); return [new Date(d.getFullYear(), d.getMonth(), 1), d]; }],
+        ['Prošli mesec', function () { var d = pomak(0); return [new Date(d.getFullYear(), d.getMonth() - 1, 1), new Date(d.getFullYear(), d.getMonth(), 0)]; }],
+        ['Poslednjih 30 dana', function () { return [pomak(-29), pomak(0)]; }], ['Ova godina', function () { var d = pomak(0); return [new Date(d.getFullYear(), 0, 1), d]; }]
+      ];
+      var crtaj = function () {
+        var danas = iso(new Date()), prvi = new Date(god, mes, 1), praznih = (prvi.getDay() + 6) % 7, dana = new Date(god, mes + 1, 0).getDate(), h, i, s, k;
+        h = '<div class="mk-vrh"><div class="mk-polja"><span' + (korak === 0 ? ' class="tu"' : '') + '><small>Od</small>' + lepo(a) + '</span><span' + (korak === 1 ? ' class="tu"' : '') + '><small>Do</small>' + lepo(b) + '</span></div>' +
+          '<div class="mk-dugmad"><button type="button" class="dugme glavno" data-mk="primeni">Primeni</button><button type="button" class="dugme" data-mk="odustani">Odustani</button></div></div>' +
+          '<div class="mk-mesec"><button type="button" data-mk="pre" aria-label="Prethodni mesec">\u2039</button><b>' + MES[mes] + ' ' + god + '</b><button type="button" data-mk="posle" aria-label="Sledeći mesec"' + (iso(new Date(god, mes + 1, 1)) > danas ? ' disabled' : '') + '>\u203a</button></div>' +
+          '<div class="mk-mreza"><i>Pon</i><i>Uto</i><i>Sre</i><i>Čet</i><i>Pet</i><i>Sub</i><i>Ned</i>';
+        for (i = 0; i < praznih; i++) h += '<span></span>';
+        for (i = 1; i <= dana; i++) {
+          s = iso(new Date(god, mes, i)); k = (s === a || s === b ? ' kraj' : s > a && s < b ? ' u' : '') + (s === danas ? ' danas' : '');
+          h += '<button type="button" data-d="' + s + '" class="' + k + '"' + (s > danas ? ' disabled' : '') + '>' + i + '</button>';
+        }
+        h += '</div><div class="mk-brzo">' + BRZO.map(function (x, n) { return '<button type="button" data-b="' + n + '">' + x[0] + '</button>'; }).join('') + '</div>';
+        kal.innerHTML = h;
+      };
+      var zatvori = function () { kal.hidden = true; otv.setAttribute('aria-expanded', 'false'); };
+      var primeni = function () { gid('mer-od').value = a; gid('mer-do').value = b; natpis(); zatvori(); crtajMerenje(); };
+      otv.addEventListener('click', function () {
+        if (!kal.hidden) return zatvori();
+        a = gid('mer-od').value; b = gid('mer-do').value; korak = 0; god = dat(b).getFullYear(); mes = dat(b).getMonth();
+        crtaj(); kal.hidden = false; otv.setAttribute('aria-expanded', 'true');
+      });
+      kal.addEventListener('click', function (e) {
+        var d = e.target.closest('button'), r; if (!d) return;
+        if (d.dataset.d) { if (korak === 0) { a = b = d.dataset.d; korak = 1; } else { if (d.dataset.d < a) { b = a; a = d.dataset.d; } else b = d.dataset.d; korak = 0; } crtaj(); }
+        else if (d.dataset.b) { r = BRZO[+d.dataset.b][1](); a = iso(r[0]); b = iso(r[1]); primeni(); }
+        else if (d.dataset.mk === 'pre') { mes--; if (mes < 0) { mes = 11; god--; } crtaj(); }
+        else if (d.dataset.mk === 'posle') { mes++; if (mes > 11) { mes = 0; god++; } crtaj(); }
+        else if (d.dataset.mk === 'primeni') primeni();
+        else zatvori();
+      });
+      document.addEventListener('click', function (e) { if (!kal.hidden && !e.target.closest('.mer-period') && e.target.isConnected) zatvori(); });
+      natpis();
+    })();
     var sada = 'posecenost';
     var otvori = function (p, koji) {
       var stariPod = cmsMeni.querySelector('.cms-pod'); if (stariPod) stariPod.remove(); sada = p;
