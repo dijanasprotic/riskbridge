@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Bridge: osiguranje potraživanja i procena rizika za firme</title>
+<meta name="description" content="Besplatna procena rizika za vašu firmu iz finansijskih izveštaja predatih APR-u. Osiguranje potraživanja, imovine, vozila, zaposlenih i odgovornosti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="sajt.css">
+</head>
+<body>
+<header class="vrh">
+  <a class="znak" href="#pocetna">Risk Bridge</a>
+  <nav class="glavni" aria-label="Glavni meni">
+    <a href="#potrazivanja" data-v="potrazivanja">Osiguranje potraživanja</a>
+    <details class="padajuci" data-v="osiguranja"><summary>Ostala osiguranja</summary><div class="lista">
+      <div><b>Imovina i oprema</b><a href="#imovina">Imovina</a><a href="#masine">Mašine i oprema</a></div>
+      <div><b>Vozila i prevoz</b><a href="#kasko">Kasko</a><a href="#ao">Autoodgovornost</a><a href="#prevoz">Prevoz robe</a></div>
+      <div><b>Zaposleni</b><a href="#nezgoda">Nezgoda zaposlenih</a><a href="#zdravstveno">Dobrovoljno zdravstveno</a></div>
+      <div><b>Odgovornost</b><a href="#odgovornost">Odgovornost iz delatnosti</a></div>
+      <div><a href="#osiguranja">Sva osiguranja</a></div></div></details>
+    <a href="#steta" data-v="steta">Posle štete</a>
+    <a href="#blog" data-v="blog">Blog</a>
+    
+    <a class="poziv" href="#zahtev">Brza procena rizika</a>
+  </nav>
+</header>
+<main data-view="pocetna"><section class="otvaranje">
+  <div>
+    <h1 class="dva"><span>Sigurnost vaših potraživanja.</span> <em>Snaga vašeg poslovanja.</em></h1>
+    <p class="uz">Upišite matični broj firme. Iz finansijskih izveštaja koje ste već predali APR-u pripremamo izveštaj koji pokazuje koliko bi vas koštao kupac koji ne plati i da li vam se isplati osiguranje potraživanja.</p>
+    <p><a class="dugme glavno" href="#zahtev">Brza procena rizika</a> <a href="#potrazivanja">Kako radi osiguranje potraživanja</a></p>
+    <ul class="garancije"><li>Dovoljan je matični broj</li><li>Ne tražimo vaše polise</li><li>Izveštaj istog ili narednog radnog dana</li></ul>
+  </div>
+  <figure class="kartica kalk" id="kalkulator">
+    <div class="kalk-glava"><b>Koliko vas košta kupac koji ne plati?</b><span>Upišite svoje iznose, rezultat se odmah menja.</span></div>
+    <div class="kalk-polje">
+      <label for="k-faktura">Iznos neplaćene fakture</label>
+      <div class="kalk-unos"><input type="text" id="k-faktura" inputmode="numeric" autocomplete="off" value="2.000.000" maxlength="15"><i>RSD</i></div>
+      <p class="kalk-uput">Unesite iznos</p>
+    </div>
+    <div class="kalk-polje">
+      <label for="k-marza">Vaša neto marža</label>
+      <div class="kalk-unos"><input type="text" id="k-marza" inputmode="decimal" autocomplete="off" value="5" maxlength="5"><i>%</i></div>
+      <p class="kalk-uput">Unesite maržu, odnosno deo prihoda koji vam ostaje kao dobit</p>
+    </div>
+    <div class="kalk-rez" aria-live="polite">
+      <span>Nova prodaja potrebna da nadoknadite gubitak</span>
+      <strong id="k-prodaja">40.000.000 <i>RSD</i></strong>
+      <em id="k-puta">20 puta više od same fakture</em>
+    </div>
+    <figcaption><span class="recenica" id="k-recenica">Uz maržu od 5%, svaki izgubljeni dinar nadoknađujete sa 20 dinara nove prodaje.</span><small>Račun je pojednostavljen, bez uticaja poreza.</small><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></figcaption>
+  </figure>
+</section>
+
+<section class="izvod">
+  <div>
+    <h2>Sadržaj izveštaja</h2>
+    <p>Dve do tri strane, pisane samo za vašu firmu. Sve brojke su iz izveštaja koje ste već predali APR-u.</p>
+    <ol class="sadrzaj">
+      <li><b>Brojke</b> Koliko čekate naplatu, koliki deo potraživanja briše dobit i koliko vam ostaje za tekuće obaveze.</li>
+      <li><b>Kupci</b> Pitanja o najvećim kupcima, na koja javni podaci ne daju odgovor.</li>
+      <li><b>Osiguranja</b> Pitanja o polisama koje već imate i o onome što je ostalo nepokriveno.</li>
+    </ol>
+    <p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p>
+  </div>
+  <div class="uzorak">
+    <p class="uzorak-oznaka">Iz izveštaja za Primer d.o.o.</p>
+    <dl class="stavke">
+      <div><dt>Prosečno čekanje na naplatu od kupaca</dt><dd>74 dana</dd></div>
+      <div><dt>Deo potraživanja čiji gubitak briše celu godišnju dobit</dt><dd>7,3%</dd></div>
+      <div><dt>Višak obrtne imovine nad kratkoročnim obavezama</dt><dd>18,8 mil.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="izvod">
+  <div>
+    <h2>Ostala osiguranja</h2>
+    <p>Iz istih brojki vidi se i šta još može ozbiljno da pogodi firmu. Za svako osiguranje postoji strana sa primerom i računom.</p>
+  </div>
+  <ul class="spisak-veza"><li><a href="#imovina">Imovina</a></li><li><a href="#masine">Mašine i oprema</a></li><li><a href="#kasko">Kasko</a></li><li><a href="#ao">Autoodgovornost</a></li><li><a href="#prevoz">Prevoz robe</a></li><li><a href="#nezgoda">Nezgoda zaposlenih</a></li><li><a href="#zdravstveno">Dobrovoljno zdravstveno</a></li><li><a href="#odgovornost">Odgovornost iz delatnosti</a></li></ul>
+</section>
+
+<section class="upit" id="zahtev">
+  <div>
+    <h2>Brza procena rizika za vašu firmu</h2>
+    <p>Upišite matični broj firme, e-poštu i telefon. Finansijske izveštaje preuzimamo sami sa APR-a, a procenu vam šaljemo istog ili narednog radnog dana.</p><p>Ne tražimo vaše polise ni ime osiguravača. Procena je besplatna i ni na šta vas ne obavezuje.</p>
+    <ol class="koraci"><li><b>Upišete matični broj</b>, e-poštu i telefon.</li><li><b>Pripremamo procenu</b> iz javnih finansijskih izveštaja vaše firme.</li><li><b>Dobijate izveštaj</b> na e-poštu, na dve do tri strane, istog ili narednog radnog dana.</li></ol>
+  </div>
+  <div>
+    <form class="mreza" id="forma">
+      <label class="polje siroko veliko" for="p-mb"><span>Matični broj firme</span><input type="text" id="p-mb" name="mb" required maxlength="8" minlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="8 cifara" autocomplete="off"></label>
+      <label class="polje" for="p-email"><span>E-pošta</span><input type="email" id="p-email" name="email" required maxlength="150" autocomplete="email" placeholder="Na nju šaljemo procenu"></label><label class="polje" for="p-telefon"><span>Telefon</span><input type="tel" id="p-telefon" name="telefon" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="Na primer 060 1234567"></label>
+      <details class="jos siroko"><summary>Dodajte poruku ili dokument (nije obavezno)</summary>
+      <label class="polje siroko" for="p-vrsta"><span>Šta vas posebno zanima</span><select id="p-vrsta" name="vrsta"><option value="">Brza procena rizika</option><option value="potrazivanja">Potraživanja</option><option value="imovina">Imovina</option><option value="masine">Mašine i oprema</option><option value="kasko">Kasko</option><option value="ao">Autoodgovornost</option><option value="prevoz">Prevoz robe</option><option value="nezgoda">Nezgoda zaposlenih</option><option value="zdravstveno">Dobrovoljno zdravstveno</option><option value="odgovornost">Odgovornost iz delatnosti</option></select></label>
+      <label class="polje siroko" for="p-poruka"><span>Poruka</span><textarea rows="3" id="p-poruka" name="poruka" maxlength="1000"></textarea></label>
+      <div class="polje siroko"><span>Dokumenti</span><label class="prilog" for="p-dok"><input type="file" id="p-dok" name="dok[]" multiple class="skriven" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png"><b>Dodajte dokument</b><small>Bruto bilans, zaključni list ili bilo šta drugo što mislite da može da pomogne. PDF, Excel, Word ili slika.</small></label><ul class="prilozi" id="p-dok-spisak" aria-live="polite"></ul></div>
+      </details>
+      <label class="kvaka siroko" for="saglasnost"><input type="checkbox" id="saglasnost" name="saglasnost" value="1" required><span>Pristajem da me kontaktirate povodom ovog zahteva.</span></label>
+      <div class="siroko"><button class="dugme glavno">Zatražite procenu</button><p class="uspeh" id="forma-poruka" hidden style="margin:1rem 0 0"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+<main data-view="potrazivanja" hidden><section class="tekst"><h1>Osiguranje potraživanja</h1><p class="uvod">Zaštitite svoje poslovanje od rizika nenaplate potraživanja usled insolventnosti, stečaja ili produženog neplaćanja obaveza kupaca na domaćem i inostranom tržištu.</p><p class="uvod">Očuvajte likvidnost, unapredite upravljanje kreditnim rizicima i stvorite uslove za stabilan rast poslovanja.</p></section>
+
+<section class="slucaj dugi">
+  <div><p class="nadnaslov">Praktičan primer osiguranja potraživanja</p><h2>Finansijske posledice stečaja ključnog kupca</h2><p>Privredno društvo koje se bavi veleprodajom odobrava kupcima odloženo plaćanje sa rokom dospeća od 60 dana. Nad jednim od ključnih kupaca, prema kojem društvo ima potraživanja u iznosu od 6 miliona dinara, pokrenut je stečajni postupak.</p><p>Osiguravač je za navedenog kupca odobrio kreditni limit u iznosu od 5 miliona dinara, uz ugovoreni procenat pokrića od 90%.</p><p>Uz ispunjenje uslova osiguranja, naknada iz osiguranja iznosi 4,5 miliona dinara, dok preostali iznos od 1,5 miliona dinara ostaje na teret društva.</p><p>Bez osiguranja potraživanja, potencijalni gubitak iznosio bi 6 miliona dinara. Uz neto profitnu maržu od 3%, društvo bi moralo da ostvari dodatni prihod od prodaje u iznosu od 200 miliona dinara kako bi nadoknadilo nastali gubitak.</p><p><small>Primer je ilustrativnog karaktera i ne odnosi se na konkretno privredno društvo.</small></p></div>
+  <figure class="racun poredi" data-racun="potrazivanja">
+    <div class="kalk-glava"><b>Kalkulator finansijskih efekata osiguranja potraživanja</b><p>Procenite potencijalne finansijske posledice nenaplate potraživanja i efekat zaštite koju pruža osiguranje.</p></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-dug"><b>Iznos nenaplaćenih potraživanja</b><small>Ukupan iznos nenaplaćenih faktura prema kupcu.</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-dug" value="6.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-limit"><b>Odobreni kreditni limit</b><small>Maksimalni iznos potraživanja prema kupcu koji može biti obuhvaćen osiguranjem.</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-limit" value="5.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-pokrice"><b>Ugovoreni procenat pokrića</b><small>Procenat osiguranog gubitka koji osiguravač nadoknađuje u skladu sa uslovima polise.</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-pokrice" value="90" autocomplete="off" maxlength="15"><i>%</i></div></div>
+      <div class="pp"><label for="r-marza"><b>Neto profitna marža</b><small>Učešće neto dobiti u ukupnim prihodima od prodaje, na dosledno utvrđenoj osnovi.</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-marza" value="3" autocomplete="off" maxlength="15"><i>%</i></div></div>
+    </div>
+    <p class="pp-naslov">Rezultati kalkulatora</p>
+    <div class="pp-rez" aria-live="polite">
+      <div class="bez"><h3>Bez osiguranja potraživanja</h3><dl><div><dt>Naknada iz osiguranja</dt><dd id="rb-isplata"></dd></div><div class="glavno"><dt>Potencijalni finansijski gubitak</dt><dd id="rb-gubitak"></dd></div><div><dt>Dodatni prihod od prodaje potreban za nadoknadu gubitka</dt><dd id="rb-prodaja"></dd></div></dl></div>
+      <div class="sa"><h3>Sa osiguranjem potraživanja</h3><dl><div><dt>Naknada iz osiguranja</dt><dd id="rs-isplata"></dd></div><div class="glavno"><dt>Preostali finansijski gubitak</dt><dd id="rs-gubitak"></dd></div><div><dt>Dodatni prihod od prodaje potreban za nadoknadu gubitka</dt><dd id="rs-prodaja"></dd></div></dl></div>
+    </div>
+    <div class="pp-efekat"><b>Finansijski efekat osiguranja</b><p id="r-zakljucak"></p><p id="r-limit-nap" hidden>Deo potraživanja iznad odobrenog kreditnog limita nije obuhvaćen prikazanim pokrićem.</p></div>
+    <figcaption><small>Obračun je informativnog karaktera i ne uključuje premiju osiguranja, dodatne troškove, poreske efekte i eventualnu naknadnu naplatu potraživanja. Konačan iznos naknade utvrđuje se u skladu sa ugovorenim uslovima osiguranja.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Kako funkcioniše osiguranje potraživanja?</h2><p>Od inicijalne procene kreditnog rizika do ostvarivanja prava na naknadu iz osiguranja. Polisa osiguranja potraživanja najčešće se ugovara na period od godinu dana.</p></div>
+  <ol class="redom"><li><b>Dostavljanje podataka i analiza portfolija kupaca</b> Dostavljate osnovne podatke o kupcima, ostvarenom ili planiranom prometu i ugovorenim rokovima plaćanja. Za inicijalnu procenu dovoljno je dostaviti podatke o deset ključnih kupaca.</li><li><b>Procena kreditnog rizika i odobravanje kreditnih limita</b> Osiguravač analizira bonitet i kreditnu sposobnost kupaca i donosi odluku o visini kreditnih limita. Rezultati procene omogućavaju kvalitetnije upravljanje kreditnim rizikom i donošenje informisanih poslovnih odluka.</li><li><b>Realizacija i praćenje poslovnih transakcija</b> Nastavljate redovno poslovanje uz poštovanje odobrenih kreditnih limita i ugovorenih uslova osiguranja. Promet se prijavljuje u ugovorenim rokovima, dok osiguravač kontinuirano prati kreditni rizik kupaca.</li><li><b>Prijava dospelih nenaplaćenih potraživanja</b> U slučaju neizmirenja obaveza od strane kupca, osiguravača obaveštavate u rokovima definisanim polisom. Dalje isporuke i postupanje prema kupcu usklađuju se sa ugovorenim uslovima osiguranja.</li><li><b>Naplata potraživanja i isplata naknade iz osiguranja</b> U slučaju nastanka osiguranog slučaja pokreće se postupak naplate potraživanja i obrade odštetnog zahteva, u skladu sa uslovima polise.<span>Ukoliko su ispunjeni ugovoreni uslovi, osiguravač vrši isplatu naknade do ugovorenog iznosa pokrića.</span></li></ol>
+</section>
+
+<section class="dvoje">
+  <p class="nadnaslov preko">Obim osiguravajućeg pokrića</p>
+  <div><h2>Šta osiguranje potraživanja može da pokrije?</h2><ul><li>Rizik nenaplate usled stečaja ili insolventnosti kupca.</li><li>Produženo neplaćanje dospelih obaveza.</li><li>Komercijalne rizike u domaćem i međunarodnom poslovanju.</li><li>Političke rizike u međunarodnom poslovanju, ukoliko su posebno ugovoreni.</li></ul></div>
+  <div><h2>Najčešća ograničenja i isključenja iz pokrića</h2><ul><li>Sporna potraživanja, do konačnog rešavanja spora.</li><li>Deo potraživanja iznad odobrenog kreditnog limita.</li><li>Isporuke izvršene suprotno ugovorenim uslovima osiguranja nakon nastanka kašnjenja kupca.</li><li>Potraživanja prema povezanim licima i subjektima javnog sektora, ukoliko nisu obuhvaćena ugovorenim pokrićem.</li></ul></div>
+  <p class="preko napomena-ispod">Obim pokrića i isključenja zavise od uslova konkretne polise osiguranja.</p>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi visina premije osiguranja?</h2><p>Premija osiguranja potraživanja određuje se individualno, na osnovu analize poslovanja, strukture portfolija kupaca, nivoa izloženosti kreditnom riziku i željenog obima osiguravajućeg pokrića.</p></div>
+  <dl class="cena uspravno"><div><dt>Obim osiguranog prometa</dt><dd>Visina planiranog prometa koji se ostvaruje prodajom na odloženo plaćanje predstavlja jedan od osnovnih elemenata za obračun premije osiguranja.</dd></div><div><dt>Bonitet i struktura portfolija kupaca</dt><dd>Kreditna sposobnost, finansijska stabilnost i koncentracija izloženosti prema pojedinačnim kupcima utiču na procenu rizika i uslove osiguranja.</dd></div><div><dt>Ugovoreni rokovi plaćanja</dt><dd>Dužina ugovorenih rokova plaćanja utiče na period izloženosti kreditnom riziku i može uticati na visinu premije.</dd></div><div><dt>Geografska struktura portfolija</dt><dd>Pri proceni rizika uzimaju se u obzir ekonomski, komercijalni i politički rizici tržišta na kojima poslujete.</dd></div><div><dt>Istorija naplate potraživanja</dt><dd>Dosadašnje iskustvo u naplati potraživanja, uključujući kašnjenja i evidentirane gubitke iz prethodnih godina, predstavlja značajan element procene kreditnog rizika.</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Najčešće postavljana pitanja</h2></div>
+  <div class="pitanja"><h3>Da li je moguće osigurati potraživanja prema samo jednom kupcu?</h3><p>Da. Pored osiguranja celokupnog portfolija ili određene grupe kupaca, pojedini osiguravači nude mogućnost osiguranja potraživanja prema pojedinačnom kupcu.</p><p>Dostupnost i uslovi takvog pokrića zavise od boniteta kupca, visine izloženosti i procene kreditnog rizika osiguravača.</p><h3>Šta predstavlja kreditni limit kupca?</h3><p>Kreditni limit predstavlja maksimalni iznos potraživanja prema pojedinačnom kupcu koji može biti obuhvaćen osiguranjem, u skladu sa ugovorenim uslovima.</p><p>Odobreni kreditni limit istovremeno predstavlja značajan instrument za upravljanje kreditnim rizikom. Deo potraživanja iznad odobrenog limita, po pravilu, nije obuhvaćen osiguravajućim pokrićem.</p><h3>Da li je potrebno obavestiti kupca o osiguranju potraživanja?</h3><p>Po pravilu, ne. Ugovor o osiguranju potraživanja zaključuje se između osiguranika i osiguravača, bez potrebe za prethodnom saglasnošću ili obaveštavanjem kupca, osim kada je drugačije predviđeno ugovorenim uslovima.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><p class="nadnaslov">Započnite sa procenom kreditnog rizika</p><h2>Prvi korak ka sigurnijem poslovanju</h2></div>
+  <div><p>Na osnovu osnovnih podataka o vašem poslovanju možemo sagledati izloženost kreditnom riziku, proceniti potencijalne finansijske efekte osiguranja potraživanja i identifikovati odgovarajuća rešenja za zaštitu vašeg poslovanja.</p><p>Za inicijalnu procenu nije potrebno da dostavljate postojeće polise osiguranja.</p><p><a class="dugme glavno" href="#zahtev">Zatražite besplatnu procenu</a></p></div>
+</section>
+<section class="izvod">
+  <div>
+    <h2>Ostala osiguranja</h2>
+    <p>Pored potraživanja, za firme radimo i ova osiguranja. Svako ima svoju stranu sa primerom i kalkulatorom.</p>
+  </div>
+  <ul class="spisak-veza"><li><a href="#imovina">Imovina</a></li><li><a href="#masine">Mašine i oprema</a></li><li><a href="#kasko">Kasko</a></li><li><a href="#ao">Autoodgovornost</a></li><li><a href="#prevoz">Prevoz robe</a></li><li><a href="#nezgoda">Nezgoda zaposlenih</a></li><li><a href="#zdravstveno">Dobrovoljno zdravstveno</a></li><li><a href="#odgovornost">Odgovornost iz delatnosti</a></li></ul>
+</section>
+</main>
+<main data-view="osiguranja" hidden><section class="otvaranje"><div><h1>Koju štetu možete sami da platite?</h1>
+<p class="uz">Pored potraživanja, obrađujemo i ostala neživotna osiguranja koja su firmi potrebna. Označite šta se desilo i pogledajte šta ostaje od dobiti.</p></div>
+  <figure class="kartica" data-dobit="7400" data-prihod="501700" data-prazno="Ništa se nije desilo. Označite neku štetu.">
+    <table>
+      <caption><b>Primer d.o.o., jedna loša godina</b><span>Primer je izmišljen.</span></caption>
+      <thead><tr><th>Događaj i osiguranje</th><th class="iznos">Šteta, hilj. RSD</th><th class="ne">Desilo se</th></tr></thead>
+      <tbody>
+        <tr data-iznos="31000"><td><label for="o0">Izgori magacin sa robom</label> <a href="#imovina">Imovina</a></td><td class="iznos">31.000</td><td class="ne"><label><input type="checkbox" id="o0" autocomplete="off"></label></td></tr>
+        <tr data-iznos="9200" class="desilo"><td><label for="o1">Kamion sleti s puta</label> <a href="#kasko">Kasko</a></td><td class="iznos">9.200</td><td class="ne"><label><input type="checkbox" id="o1" autocomplete="off" checked></label></td></tr>
+        <tr data-iznos="6800"><td><label for="o2">Ukradu bager sa gradilišta</label> <a href="#masine">Mašine i oprema</a></td><td class="iznos">6.800</td><td class="ne"><label><input type="checkbox" id="o2" autocomplete="off"></label></td></tr>
+        <tr data-iznos="3400"><td><label for="o3">Roba propadne u prevozu</label> <a href="#prevoz">Prevoz robe</a></td><td class="iznos">3.400</td><td class="ne"><label><input type="checkbox" id="o3" autocomplete="off"></label></td></tr>
+        <tr data-iznos="4500"><td><label for="o4">Oštetite tuđu halu tokom rada</label> <a href="#odgovornost">Odgovornost iz delatnosti</a></td><td class="iznos">4.500</td><td class="ne"><label><input type="checkbox" id="o4" autocomplete="off"></label></td></tr>
+        <tr data-iznos="2300"><td><label for="o5">Zaposleni se teže povredi</label> <a href="#nezgoda">Nezgoda zaposlenih</a></td><td class="iznos">2.300</td><td class="ne"><label><input type="checkbox" id="o5" autocomplete="off"></label></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Dobit za 2025.</th><td class="iznos">7.400</td><td></td></tr>
+        <tr class="ostaje"><th scope="row">Ostaje</th><td class="iznos minus">−1.800</td><td></td></tr>
+      </tfoot>
+    </table>
+    <figcaption><span class="recenica" aria-live="polite">Da bi firma to nadoknadila, treba joj oko 624 mil. dinara novog prihoda.</span><small>Pod pretpostavkom da ništa nije osigurano. Račun je pojednostavljen, bez uticaja poreza.</small></figcaption>
+  </figure>
+</section>
+<section class="grupa"><h2>Imovina i oprema</h2><div>
+    <article id="imovina"><h3><a href="#imovina">Imovina</a></h3><p>Zgrade, oprema i roba od požara, oluje, izliva vode i sličnih šteta. Uz to može da se osigura i zarada koju izgubite dok pogon stoji.</p></article>
+    <article id="masine"><h3><a href="#masine">Mašine i oprema</a></h3><p>Lom mašina u pogonu, krađa i oštećenje opreme na gradilištu, na terenu ili kod zakupca.</p></article>
+</div></section>
+<section class="grupa"><h2>Vozila i prevoz</h2><div>
+    <article id="kasko"><h3><a href="#kasko">Kasko</a></h3><p>Šteta na vašim vozilima, i kada ste je sami skrivili, kao i krađa.</p></article>
+    <article id="ao"><h3><a href="#ao">Autoodgovornost</a></h3><p>Pokriva štetu koju vaše vozilo nanese drugima. Obavezna je po zakonu, pa je imaju svi. Manje je poznato u kojim slučajevima osiguravač isplaćeni iznos može da traži nazad od vas.</p></article>
+    <article id="prevoz"><h3><a href="#prevoz">Prevoz robe</a></h3><p>Dve polise koje se često mešaju. Jedna štiti robu vlasnika tokom prevoza, a druga prevoznika kada tuđa roba strada ili zakasni.</p></article>
+</div></section>
+<section class="grupa"><h2>Zaposleni</h2><div>
+    <article id="nezgoda"><h3><a href="#nezgoda">Nezgoda zaposlenih</a></h3><p>Isplata zaposlenom ili njegovoj porodici posle povrede, na radu, a po izboru i van njega. Osiguranje zaposlenih od povreda na radu poslodavcu nalaže Zakon o bezbednosti i zdravlju na radu.</p></article>
+    <article id="zdravstveno"><h3><a href="#zdravstveno">Dobrovoljno zdravstveno</a></h3><p>Privatni pregledi, lečenje i operacije za zaposlene, kao pogodnost koju im nudite uz platu.</p></article>
+</div></section>
+<section class="grupa"><h2>Odgovornost</h2><div>
+    <article id="odgovornost"><h3><a href="#odgovornost">Odgovornost iz delatnosti</a></h3><p>Kada vaš rad, proizvod ili prostor nekoga povredi ili mu ošteti imovinu, pa oštećeni traži naknadu od vas.</p></article>
+</div></section>
+</main>
+<main data-view="steta" hidden><section class="tekst"><h1>Kad se desi šteta</h1><p class="uvod">Prvih nekoliko dana odlučuje o tome koliko ćete dobiti i koliko ćete čekati. Ovi koraci važe za gotovo svaku polisu firme.</p><ol class="redom"><li><b>Sprečite širenje štete.</b> Ugasite požar, zatvorite vodu, pokrijte krov, sklonite robu. Sačuvajte račune za te troškove.</li><li><b>Fotografišite pre nego što išta pomerite.</b> Prvo celu prostoriju, zatim detalje, pa serijske brojeve i tablice.</li><li><b>Pozovite policiju ili vatrogasce.</b> Kod krađe, požara, povrede i veće saobraćajne nezgode. Osiguravač će tražiti njihov zapisnik.</li><li><b>Prijavite osiguravaču u roku od tri dana.</b> Rok teče od dana kada ste saznali za štetu. Tako propisuje Zakon o obligacionim odnosima, a pojedine polise traže i kraći rok.</li><li><b>Ne popravljajte i ne bacajte oštećene stvari.</b> Sačekajte da ih procenitelj pregleda ili da vam to pismeno odobri.</li><li><b>Popišite štetu sa vrednostima.</b> Priložite dokaze da su roba ili oprema bili vaši: fakture, popisne liste, poslovne knjige.</li></ol><h2>Koliko se čeka na isplatu</h2><p>Kad se utvrdi koliko osiguravač duguje, rok za isplatu ne može biti duži od 14 dana. Ako je deo iznosa još sporan, možete tražiti da vam se nesporni deo isplati odmah, kao predujam.</p><h2>Zašto se isplata najčešće umanjuje</h2><ul><li>Imovina je osigurana na manju vrednost od stvarne. <a href="#imovina">Primer sa računom</a></li><li>Šteta je kasno prijavljena, pa više ne može da se utvrdi kako je nastala.</li><li>U firmi se nešto promenilo, na primer delatnost ili lokacija, a osiguravaču to nije prijavljeno.</li></ul></section></main>
+<main data-view="imovina" hidden><section class="tekst"><h1>Osiguranje imovine firme</h1><p class="uvod">Zgrade, oprema i roba od požara, oluje, izliva vode i sličnih šteta. Uz to može da se osigura i zarada koju izgubite dok pogon stoji.</p></section>
+
+<section class="slucaj">
+  <div><h2>Izgoreo je deo stovarišta</h2><p>Stovarište građevinskog materijala vredi 120 miliona dinara. Polisa je ugovorena pre šest godina, na 70 miliona, i od tada nije menjana. Izgori roba vredna 30 miliona.</p><p>Vlasnik očekuje 30 miliona, jer je to manje od 70. Dobija oko 15,8 miliona. Kada je imovina osigurana na iznos manji od stvarne vrednosti, zakon dozvoljava da se i isplata srazmerno umanji.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="imovina">
+    <div class="kalk-glava"><b>Isplata kad je imovina osigurana na manji iznos</b><span>Unesite vrednost imovine, sumu iz polise i štetu.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-imovina-vrednost"><b>Stvarna vrednost imovine</b><small>Koliko imovina vredi po današnjim cenama</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-imovina-vrednost" data-ime="vrednost" value="120.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-imovina-suma"><b>Suma osiguranja</b><small>Iznos na koji je imovina osigurana u polisi</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-imovina-suma" data-ime="suma" value="70.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-imovina-steta"><b>Iznos štete</b><small>Vrednost uništene ili oštećene imovine</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-imovina-steta" data-ime="steta" value="30.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-imovina-ucesce"><b>Vaše učešće u šteti</b><small>Deo isplate koji po polisi snosite sami</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-imovina-ucesce" data-ime="ucesce" value="10" autocomplete="off" maxlength="15"><i>%</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Požar, udar groma, eksploziju, oluju i grad</li><li>Izliv vode i poplavu, ako su ugovoreni</li><li>Zgrade, opremu, zalihe i tuđu robu koju čuvate</li><li>Prekid rada: fiksne troškove i izgubljenu dobit dok ne nastavite posao</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Dotrajalost, loše održavanje i postepeno propadanje</li><li>Zemljotres i poplavu, ako nisu posebno ugovoreni</li><li>Robu na adresi koje nema u polisi</li><li>Štetu na vozilima i robi u prevozu, za to postoje druge polise</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Od čega je zgrada</dt><dd>Betonska hala se osigurava jeftinije od hale od panela sa zapaljivom ispunom</dd></div><div><dt>Šta je unutra</dt><dd>Drvo, plastika i boje popodižu cenu</dd></div><div><dt>Zaštita</dt><dd>Dojava požara, sprinkleri i čuvarska služba je spuštaju</dd></div><div><dt>Učešće u šteti</dt><dd>Što više snosite sami, premija je niža</dd></div><div><dt>Ranije štete</dt><dd>Posmatra se poslednjih tri do pet godina</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Da li se osigurava knjigovodstvena vrednost?</h3><p>Ne mora. Mašina koja je u knjigama otpisana na nulu i dalje košta kao nova kada treba kupiti drugu. Zato se obično ugovara nabavna vrednost nove stvari ili stvarna vrednost na dan štete.</p><h3>Zgrada je pod hipotekom. Šta onda?</h3><p>Banka tada najčešće traži polisu i da se pravo na naplatu prenese na nju. Proverite da li ta polisa pokriva samo zgradu, jer oprema i roba onda ostaju van nje.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Popis zgrada, opreme i zaliha sa vrednošću po današnjim cenama</li><li>Adrese svih lokacija, uključujući iznajmljene magacine</li><li>Opis zaštite od požara i provale</li><li>Štete iz poslednje tri godine</li></ul><p>Povezana osiguranja: <a href="#masine">Mašine i oprema</a>, <a href="#odgovornost">Odgovornost iz delatnosti</a>.</p></div>
+</section>
+</main>
+<main data-view="masine" hidden><section class="tekst"><h1>Osiguranje mašina i opreme</h1><p class="uvod">Lom mašina u pogonu, krađa i oštećenje opreme na gradilištu, na terenu ili kod zakupca.</p></section>
+
+<section class="slucaj">
+  <div><h2>Bager je nestao preko vikenda</h2><p>Firma ima bager star pet godina. Nov košta 14 miliona dinara. U ponedeljak ga na gradilištu nema, a polisa postoji i pokriva krađu na terenu.</p><p>Isplata je 6,3 miliona, jer je ugovorena stvarna vrednost: cena novog umanjena za starost. Za nov bager treba naći još 7,7 miliona. Pitanje nije samo da li ste osigurani, već i na koju vrednost.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="masine">
+    <div class="kalk-glava"><b>Isplata za mašinu koja više nije nova</b><span>Unesite cenu nove mašine i njenu starost.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-masine-nova"><b>Cena nove mašine</b><small>Koliko danas košta ista ili slična mašina</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-masine-nova" data-ime="nova" value="14.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-masine-starost"><b>Starost mašine</b><small>Broj godina od nabavke</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-masine-starost" data-ime="starost" value="5" autocomplete="off" maxlength="15"><i>god.</i></div></div>
+      <div class="pp"><label for="r-masine-amort"><b>Godišnje umanjenje vrednosti</b><small>Procenat za koji mašina svake godine vredi manje</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-masine-amort" data-ime="amort" value="10" autocomplete="off" maxlength="15"><i>%</i></div></div>
+      <div class="pp"><label for="r-masine-ucesce"><b>Vaše učešće u šteti</b><small>Deo isplate koji po polisi snosite sami</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-masine-ucesce" data-ime="ucesce" value="10" autocomplete="off" maxlength="15"><i>%</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Lom zbog greške u rukovanju, kvara na struji ili skrivene mane</li><li>Krađu i razbojništvo, uz uslove o čuvanju</li><li>Prevrtanje i sudar radne mašine</li><li>Opremu na gradilištu i kod zakupca, ako je tako ugovoreno</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Habanje, rđu i redovno održavanje</li><li>Potrošne delove: gume, noževe, gusenice, filtere</li><li>Štetu koju pokriva garancija proizvođača</li><li>Krađu mašine ostavljene bez nadzora, kad polisa traži čuvanje</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Vrsta mašine</dt><dd>Kran i bager nose veći rizik od agregata</dd></div><div><dt>Gde radi</dt><dd>Teren i tuđa gradilišta su skuplji od hale</dd></div><div><dt>Starost</dt><dd>Za starije mašine deo osiguravača ne nudi pokriće loma</dd></div><div><dt>Ko rukuje</dt><dd>Izdavanje bez rukovaoca podiže cenu</dd></div><div><dt>Praćenje</dt><dd>GPS i zaključan plac je spuštaju</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Mašina je na lizingu. Zar nije već osigurana?</h3><p>Jeste, ali po uslovima koje je tražila lizing kuća i u njenu korist. Pogledajte da li polisa važi i na terenu i ko dobija novac ako mašina propadne.</p><h3>Ko snosi štetu dok je oprema kod zakupca?</h3><p>Zavisi od ugovora o zakupu. Ako ugovor to ne uređuje, spor je gotovo izvestan. Najsigurnije je da ugovor i polisa govore isto.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Spisak mašina: marka, godina, serijski broj, cena nove</li><li>Gde se koriste i da li ih izdajete</li><li>Ugovor o zakupu, zbog odredbe ko snosi štetu</li><li>Kako se čuvaju noću i vikendom</li></ul><p>Povezana osiguranja: <a href="#imovina">Imovina</a>, <a href="#prevoz">Prevoz robe</a>.</p></div>
+</section>
+</main>
+<main data-view="kasko" hidden><section class="tekst"><h1>Kasko za vozila firme</h1><p class="uvod">Šteta na vašim vozilima, i kada ste je sami skrivili, kao i krađa.</p></section>
+
+<section class="slucaj">
+  <div><h2>Deset vozila, dve ponude</h2><p>Firma sa deset dostavnih vozila bira između kaska bez učešća, za 120.000 dinara po vozilu, i kaska sa učešćem od 60.000 po šteti, za 85.000 dinara po vozilu. Godišnje imaju oko tri štete.</p><p>Druga ponuda ih godišnje košta 170.000 dinara manje. Isplati se dok imaju manje od šest šteta godišnje. Zato je broj šteta važniji od popusta.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="kasko">
+    <div class="kalk-glava"><b>Kasko sa učešćem ili bez njega</b><span>Unesite dve ponude i broj šteta koji očekujete.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-kasko-vozila"><b>Broj vozila</b><small>Vozila koja osiguravate</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-kasko-vozila" data-ime="vozila" value="10" autocomplete="off" maxlength="15"><i>vozila</i></div></div>
+      <div class="pp"><label for="r-kasko-steta"><b>Broj šteta godišnje</b><small>Prosek iz prethodnih godina</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-kasko-steta" data-ime="steta" value="3" autocomplete="off" maxlength="15"><i>šteta</i></div></div>
+      <div class="pp"><label for="r-kasko-bez"><b>Premija bez učešća</b><small>Godišnje, po vozilu</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-kasko-bez" data-ime="bez" value="120.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-kasko-sa"><b>Premija sa učešćem</b><small>Godišnje, po vozilu</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-kasko-sa" data-ime="sa" value="85.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-kasko-ucesce"><b>Učešće po šteti</b><small>Iznos koji plaćate sami pri svakoj šteti</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-kasko-ucesce" data-ime="ucesce" value="60.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Sudar, prevrtanje i sletanje s puta</li><li>Krađu vozila, ako je ugovorena</li><li>Grad, oluju, požar i pad predmeta</li><li>Vandalizam i štetu na parkingu od nepoznatog vozača</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Vožnju pod dejstvom alkohola ili bez važeće dozvole</li><li>Kvar motora i trošenje delova</li><li>Stvari i alat ostavljeni u vozilu</li><li>Krađu vozila u kome su ostavljeni ključevi</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Vrednost i starost vozila</dt><dd>Osnova za premiju</dd></div><div><dt>Učešće</dt><dd>Veće učešće znači nižu premiju</dd></div><div><dt>Štete iz prošlih godina</dt><dd>Donose bonus ili doplatak (malus)</dd></div><div><dt>Broj vozila</dt><dd>Za ceo vozni park pregovara se posebno</dd></div><div><dt>Ko vozi i gde</dt><dd>Više vozača i inostranstvo podižu cenu</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Vozilo je totalna šteta. Koliko se dobija?</h3><p>Tržišna vrednost na dan štete, umanjena za učešće i vrednost ostatka vozila. Kod vozila na lizingu to može biti manje od preostalog duga.</p><h3>Isplati li se kasko za starija vozila?</h3><p>Uporedite premiju sa onim što biste dobili za vozilo. Za starija je često dovoljan delimični kasko: krađa, grad, stakla.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Spisak vozila: marka, godina, vrednost, namena</li><li>Broj i iznos šteta za tri godine</li><li>Datume isteka sadašnjih polisa</li><li>Ko vozi i da li vozila idu van zemlje</li></ul><p>Povezana osiguranja: <a href="#ao">Autoodgovornost</a>, <a href="#prevoz">Prevoz robe</a>.</p></div>
+</section>
+</main>
+<main data-view="ao" hidden><section class="tekst"><h1>Autoodgovornost za vozila firme</h1><p class="uvod">Pokriva štetu koju vaše vozilo nanese drugima. Obavezna je po zakonu, pa je imaju svi. Manje je poznato u kojim slučajevima osiguravač isplaćeni iznos može da traži nazad od vas.</p></section>
+
+<section class="slucaj">
+  <div><h2>Kamion je ušao u benzinsku pumpu</h2><p>Šteta na pumpi je 260.000 evra. Kamion je osiguran na 200.000 evra za štetu na stvarima, koliko zakon postavlja kao najmanju sumu.</p><p>Osiguravač plaća 200.000, a vlasnik pumpe ostalih 60.000 traži od firme. Da je vozač bio pod dejstvom alkohola ili bez dozvole, osiguravač bi platio oštećenom, a zatim tih 200.000 tražio nazad od firme.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="ao">
+    <div class="kalk-glava"><b>Ko plaća kad šteta pređe sumu osiguranja</b><span>Unesite štetu i sumu sa polise.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-ao-steta"><b>Šteta na tuđim stvarima</b><small>Iznos koji oštećeni potražuje</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-ao-steta" data-ime="steta" value="260.000" autocomplete="off" maxlength="15"><i>EUR</i></div></div>
+      <div class="pp"><label for="r-ao-suma"><b>Suma osiguranja za štetu na stvarima</b><small>Najviši iznos koji osiguravač plaća po događaju</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-ao-suma" data-ime="suma" value="200.000" autocomplete="off" maxlength="15"><i>EUR</i></div></div>
+      <label class="pp-kvaka"><input type="checkbox" data-ime="regres"><span>Vozač je bio pod dejstvom alkohola, bez dozvole ili je napustio mesto nezgode</span></label>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Povredu ili smrt drugih učesnika i putnika</li><li>Štetu na tuđim vozilima i drugim stvarima</li><li>Štetu u inostranstvu, u zemljama za koje polisa ili zelena karta važi</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Štetu na vašem vozilu, za to je kasko</li><li>Povredu vašeg vozača koji je kriv, za to je nezgoda</li><li>Robu primljenu na prevoz, za to je odgovornost prevoznika</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Vrsta i snaga vozila</dt><dd>Po tarifi osiguravača</dd></div><div><dt>Nosivost</dt><dd>Važi za teretna vozila</dd></div><div><dt>Ranije štete</dt><dd>Bez šteta plaćate manje, sa štetama više</dd></div><div><dt>Suma viša od zakonske najmanje</dt><dd>Doplata je obično mala u odnosu na dobijeno pokriće</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Kada osiguravač traži novac nazad?</h3><p>Zakon nabraja slučajeve. Među njima su vožnja bez dozvole, pod dejstvom alkohola ili droga, sa neispravnim vozilom za koje se znalo i bekstvo sa mesta nezgode. Oštećeni dobija naknadu, a osiguravač se posle naplaćuje od odgovornog.</p><h3>Koliko se čeka na isplatu isplata oštećenom?</h3><p>Osiguravač po zakonu treba da odluči za 14 dana. Ako ne može, ima do 45 dana za štetu na stvarima i do 90 za povrede.</p><h3>Koja je najmanja suma?</h3><p>Zakon postavlja milion evra po događaju za povrede i 200.000 evra za stvari. Na polisi piše na koliko ste vi osigurani.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Saobraćajne dozvole ili spisak vozila</li><li>Datume isteka po vozilima</li><li>Koja vozila idu u inostranstvo</li></ul><p>Povezana osiguranja: <a href="#kasko">Kasko</a>, <a href="#nezgoda">Nezgoda zaposlenih</a>.</p></div>
+</section>
+</main>
+<main data-view="prevoz" hidden><section class="tekst"><h1>Osiguranje robe u prevozu i odgovornosti prevoznika</h1><p class="uvod">Dve polise koje se često mešaju. Jedna štiti robu vlasnika tokom prevoza, a druga prevoznika kada tuđa roba strada ili zakasni.</p></section>
+
+<section class="slucaj">
+  <div><h2>Stradalo je 800 kilograma elektronike</h2><p>Prevoznik vozi robu iz Nemačke. Na putu strada 800 kilograma elektronike, vredne 6,5 miliona dinara. Prevoznik ima polisu odgovornosti, pa svi pretpostavljaju da je sve pokriveno.</p><p>Vlasnik robe dobija oko 960.000 dinara. U međunarodnom drumskom prevozu odgovornost je po konvenciji CMR ograničena po kilogramu, a ne po vrednosti. Razliku pokriva samo osiguranje same robe.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="prevoz">
+    <div class="kalk-glava"><b>Koliko pokriva polisa prevoznika</b><span>Unesite težinu i vrednost oštećene robe.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-prevoz-kg"><b>Težina oštećene robe</b><small>Bruto težina robe koja je stradala</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-prevoz-kg" data-ime="kg" value="800" autocomplete="off" maxlength="15"><i>kg</i></div></div>
+      <div class="pp"><label for="r-prevoz-vrednost"><b>Vrednost te robe</b><small>Prema fakturi</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-prevoz-vrednost" data-ime="vrednost" value="6.500.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Robu od utovara do istovara, prema ugovorenim uslovima</li><li>Štetu pri sudaru, prevrtanju i požaru vozila</li><li>Krađu robe, uz uslove o parkiranju</li><li>Prevoznika: zahteve vlasnika robe zbog oštećenja, gubitka i kašnjenja</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Loše pakovanje ili slaganje koje je uradio pošiljalac</li><li>Kvarenje robe bez kvara na hladnjači</li><li>Krađu sa neobezbeđenog parkinga, kada polisa zahteva čuvani parking</li><li>Vredne pošiljke koje niste prijavili</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Vrsta robe</dt><dd>Elektronika i lekovi su skuplji od rezane građe</dd></div><div><dt>Relacije</dt><dd>Dalje i rizičnije zemlje podižu cenu</dd></div><div><dt>Limit po vozilu</dt><dd>Treba da prati najskuplji teret</dd></div><div><dt>Način ugovaranja</dt><dd>Godišnja polisa za sve pošiljke je obično povoljnija od pojedinačnih</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Prodajem robu. Treba li mi polisa ako prevoznik ima svoju?</h3><p>Njegova polisa štiti njega i plaća do ograničenja po kilogramu. Ako je roba skupa, a laka, razlika je velika.</p><h3>Ko osigurava robu, prodavac ili kupac?</h3><p>Onaj ko snosi rizik na putu. To određuje ugovor, najčešće preko pariteta kao što su EXW, FCA ili DAP.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Šta vozite ili šaljete i najveću vrednost jedne pošiljke</li><li>Relacije i broj tura mesečno</li><li>Da li prevozite sami ili preko podizvođača</li><li>Štete za tri godine</li></ul><p>Povezana osiguranja: <a href="#kasko">Kasko</a>, <a href="#potrazivanja">Potraživanja</a>.</p></div>
+</section>
+</main>
+<main data-view="nezgoda" hidden><section class="tekst"><h1>Kolektivno osiguranje od nezgode</h1><p class="uvod">Isplata zaposlenom ili njegovoj porodici posle povrede, na radu, a po izboru i van njega. Osiguranje zaposlenih od povreda na radu poslodavcu nalaže Zakon o bezbednosti i zdravlju na radu.</p></section>
+
+<section class="slucaj">
+  <div><h2>Monter je pao sa skele</h2><p>Monter slomi ruku i ostane mu trajni invaliditet od 25 odsto. Na bolovanju je 60 dana. Firma ima polisu za sve zaposlene: 2 miliona dinara za invaliditet i 1.000 dinara dnevne naknade.</p><p>Monter dobija 560.000 dinara. Da je suma za invaliditet bila 300.000, dobio bi 135.000. Povreda je ista, a razlika je samo u sumi upisanoj u polisu.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="nezgoda">
+    <div class="kalk-glava"><b>Koliko zaposleni dobija posle povrede</b><span>Unesite sume iz polise i posledice povrede.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-nezgoda-suma"><b>Suma za potpuni invaliditet</b><small>Iznos iz polise za invaliditet od 100%</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-nezgoda-suma" data-ime="suma" value="2.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-nezgoda-procenat"><b>Utvrđeni invaliditet</b><small>Procenat trajnog invaliditeta posle lečenja</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-nezgoda-procenat" data-ime="procenat" value="25" autocomplete="off" maxlength="15"><i>%</i></div></div>
+      <div class="pp"><label for="r-nezgoda-dnevna"><b>Dnevna naknada</b><small>Iznos iz polise po danu bolovanja</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-nezgoda-dnevna" data-ime="dnevna" value="1.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-nezgoda-dana"><b>Broj dana bolovanja</b><small>Dani nesposobnosti za rad</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-nezgoda-dana" data-ime="dana" value="60" autocomplete="off" maxlength="15"><i>dana</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Smrt usled nezgode</li><li>Trajni invaliditet, prema procentu</li><li>Dnevnu naknadu za dane nesposobnosti za rad</li><li>Troškove lečenja, prelome i operacije, ako su ugovoreni</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Bolesti, za to su zdravstveno i osiguranje težih bolesti</li><li>Povrede pod dejstvom alkohola</li><li>Opasne sportove, ako nisu ugovoreni</li><li>Tužbu zaposlenog protiv firme, za to je odgovornost poslodavca</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Poslovi</dt><dd>Rad na visini i sa mašinama je skuplji od kancelarijskog posla</dd></div><div><dt>Sume</dt><dd>Birate ih sami, po grupama poslova</dd></div><div><dt>Kada važi</dt><dd>Samo na radu ili svih 24 časa</dd></div><div><dt>Broj zaposlenih</dt><dd>Kolektivna polisa je po zaposlenom jeftinija od pojedinačne</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Plaća li se porez na premiju?</h3><p>Ako firma plaća polisu za sve zaposlene, premija se ne smatra zaradom, pa na nju nema poreza ni doprinosa. Ako osigurate samo neke, tretira se kao zarada. Potvrdite sa svojim računovođom.</p><h3>Može li zaposleni posle isplate da tuži firmu?</h3><p>Može, ako smatra da je firma kriva za povredu. Zato se uz nezgodu često ugovara i odgovornost poslodavca.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Broj zaposlenih po radnim mestima</li><li>Koji poslovi su sa povećanim rizikom</li><li>Povrede iz poslednje tri godine</li></ul><p>Povezana osiguranja: <a href="#zdravstveno">Dobrovoljno zdravstveno</a>, <a href="#odgovornost">Odgovornost iz delatnosti</a>.</p></div>
+</section>
+</main>
+<main data-view="zdravstveno" hidden><section class="tekst"><h1>Zdravstveno osiguranje za zaposlene</h1><p class="uvod">Privatni pregledi, lečenje i operacije za zaposlene, kao pogodnost koju im nudite uz platu.</p></section>
+
+<section class="slucaj">
+  <div><h2>Trideset ljudi, paket od 10.000 dinara</h2><p>Firma sa 30 zaposlenih bira paket od 10.000 dinara mesečno po zaposlenom. Računovođa ih upozori da se bez poreza i doprinosa priznaje do 8.677 dinara.</p><p>Razlika od 1.323 dinara po zaposlenom računa se kao zarada, pa se na nju plaćaju porez i doprinosi. Paket od 8.600 dinara ušao bi ceo u neoporezivi deo.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="zdravstveno">
+    <div class="kalk-glava"><b>Koliki deo premije je bez poreza i doprinosa</b><span>Unesite broj zaposlenih i mesečnu premiju.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-zdravstveno-ljudi"><b>Broj zaposlenih</b><small>Zaposleni koje osiguravate</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-zdravstveno-ljudi" data-ime="ljudi" value="30" autocomplete="off" maxlength="15"><i>zaposlenih</i></div></div>
+      <div class="pp"><label for="r-zdravstveno-premija"><b>Mesečna premija po zaposlenom</b><small>Cena paketa koji birate</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-zdravstveno-premija" data-ime="premija" value="10.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Preglede kod specijalista u privatnim ustanovama</li><li>Laboratoriju, ultrazvuk, skener i magnetnu rezonancu</li><li>Bolničko lečenje i operacije, u većim paketima</li><li>Sistematski pregled, stomatologiju i trudnoću, ako su ugovoreni</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Bolesti koje su postojale pre polise, osim ako su uključene</li><li>Estetske zahvate</li><li>Ustanove van mreže osiguravača, ili uz delimičan povraćaj</li><li>Troškove preko godišnjeg limita</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Paket</dt><dd>Samo ambulantno lečenje ili i bolničko</dd></div><div><dt>Starost zaposlenih</dt><dd>Stariji kolektiv znači višu premiju</dd></div><div><dt>Broj prijavljenih</dt><dd>Za veće grupe obično nema pojedinačnih pregleda</dd></div><div><dt>Učešće zaposlenog</dt><dd>Kad deo plaća sam, premija je niža</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Mogu li da osiguram samo neke zaposlene?</h3><p>Možete, na primer po radnim mestima. Pre toga pitajte računovođu kako se to oporezuje.</p><h3>Šta kada zaposleni napusti firmu?</h3><p>Odjavljuje se sa polise, a premija se za njega više ne plaća od ugovorenog datuma. Novi zaposleni se dodaju tokom godine.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Broj zaposlenih, godine i pol</li><li>Mesta u kojima žive, zbog mreže ustanova</li><li>Budžet po zaposlenom</li><li>Da li želite da uključite i porodice</li></ul><p>Povezana osiguranja: <a href="#nezgoda">Nezgoda zaposlenih</a>.</p></div>
+</section>
+</main>
+<main data-view="odgovornost" hidden><section class="tekst"><h1>Osiguranje od odgovornosti</h1><p class="uvod">Kada vaš rad, proizvod ili prostor nekoga povredi ili mu ošteti imovinu, pa oštećeni traži naknadu od vas.</p></section>
+
+<section class="slucaj">
+  <div><h2>Varnica pri zavarivanju</h2><p>Ekipa menja cevi u tuđoj hali. Varnica zapali izolaciju i šteta je 9 miliona dinara. Firma ima polisu sa limitom od 5 miliona, jer je toliko tražio prvi naručilac pre nekoliko godina.</p><p>Osiguravač plaća 5 miliona, a 4 miliona plaća firma. Limit treba da prati najskuplji prostor u koji ulazite, a ne najjeftiniju polisu.</p><p><small>Firma i iznosi su izmišljeni.</small></p></div>
+  <figure class="racun poredi" data-racun="odgovornost">
+    <div class="kalk-glava"><b>Ko plaća kad šteta pređe limit</b><span>Unesite štetu i limit sa polise.</span></div>
+    <div class="pp-polja">
+      <div class="pp"><label for="r-odgovornost-steta"><b>Šteta trećem licu</b><small>Iznos koji oštećeni potražuje</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-odgovornost-steta" data-ime="steta" value="9.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-odgovornost-limit"><b>Limit na polisi</b><small>Najviši iznos koji osiguravač plaća</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-odgovornost-limit" data-ime="limit" value="5.000.000" autocomplete="off" maxlength="15"><i>RSD</i></div></div>
+      <div class="pp"><label for="r-odgovornost-ucesce"><b>Vaše učešće u šteti</b><small>Deo štete koji po polisi snosite sami</small></label><div class="kalk-unos"><input type="text" inputmode="decimal" id="r-odgovornost-ucesce" data-ime="ucesce" value="10" autocomplete="off" maxlength="15"><i>%</i></div></div>
+    </div>
+    <dl class="pp-ishod" aria-live="polite"></dl>
+    <p class="pp-zakljucak"></p>
+    <figcaption><small>Račun je pojednostavljen i pokazuje red veličine. Tačan iznos zavisi od uslova polise.</small></figcaption>
+  </figure>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta obično pokriva</h2><ul><li>Povredu trećih lica i štetu na njihovoj imovini</li><li>Posetioce i kupce povređene u vašem prostoru</li><li>Troškove odbrane od neosnovanih zahteva</li><li>Neispravan proizvod i povrede zaposlenih, ako su ugovoreni</li></ul></div>
+  <div><h2>Šta obično ne pokriva</h2><ul><li>Popravku samog posla koji ste loše uradili</li><li>Ugovorne kazne i kašnjenje</li><li>Namerno izazvanu štetu</li><li>Stvari koje su vam poverene na rad, ako nisu ugovorene</li></ul></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Od čega zavisi cena</h2><p>Cenu ne navodimo unapred, jer zavisi od vaše firme. Ovo su činioci koji je podižu ili spuštaju.</p></div>
+  <dl class="cena"><div><dt>Delatnost</dt><dd>Građevina i zavarivanje su skuplji od konsaltinga</dd></div><div><dt>Prihod i broj zaposlenih</dt><dd>Osnova za premiju</dd></div><div><dt>Limit</dt><dd>Dvostruko veći limit ne košta dvostruko više</dd></div><div><dt>Gde radite</dt><dd>Izvoz i rad u inostranstvu se posebno ugovaraju</dd></div></dl>
+</section>
+
+<section class="dvoje">
+  <div><h2>Česta pitanja</h2></div>
+  <div class="pitanja"><h3>Imam d.o.o. Zar ne odgovaram samo do osnivačkog uloga?</h3><p>Vi kao vlasnik uglavnom da, ali firma odgovara celom imovinom. Veliki odštetni zahtev može da je ugasi.</p><h3>Naručilac traži polisu za jedan posao. Može li?</h3><p>Može, za pojedinačan projekat. Ako takvih poslova imate više, godišnja polisa je obično povoljnija.</p></div>
+</section>
+
+<section class="dvoje">
+  <div><h2>Šta pripremiti za razgovor</h2><p>Sa ovim podacima okvirnu računicu dobijate već u prvom razgovoru. Postojeću polisu ne morate da šaljete.</p><p><a class="dugme glavno" href="#zahtev">Zatražite procenu</a></p></div>
+  <div><ul><li>Tačan opis svega čime se bavite</li><li>Godišnji prihod i broj zaposlenih</li><li>Limit koji traže vaši naručioci</li><li>Zahteve koje ste dobili u poslednjih pet godina</li></ul><p>Povezana osiguranja: <a href="#imovina">Imovina</a>, <a href="#nezgoda">Nezgoda zaposlenih</a>.</p></div>
+</section>
+</main>
+<main data-view="blog" hidden><section class="tekst"><h1>Blog</h1><p class="uvod">Kratki tekstovi o rizicima i osiguranju za vlasnike i finansijske direktore firmi. Bez stručnog žargona, sa primerima i računom.</p></section>
+
+<section class="blog-napomena"><p><span><b>Napomena uz pregled.</b> Otvara se prvi tekst, ostala tri su primeri naslova. Tekstove i slike unosite sami kroz CMS.</span><a class="dugme glavno" href="#cms">Otvorite CMS: unos teksta</a></p></section>
+
+<section class="blog-spisak">
+  <a class="blog-kartica glavna" href="#clanak">
+    <span class="blog-slika" data-ikona="imovina"></span>
+    <span class="blog-telo"><span class="blog-meta"><b>Imovina</b><time datetime="2026-12-22">22. decembar 2026.</time><span>4 min čitanja</span></span>
+    <strong>Podosiguranje: zašto isplata može biti manja od štete</strong>
+    <span class="blog-izvod">Polisa stara nekoliko godina često glasi na iznos manji od današnje vrednosti imovine. Tada se i isplata umanjuje u istoj srazmeri, čak i kada je šteta manja od sume osiguranja.</span>
+    <span class="blog-dalje">Pročitajte tekst</span></span>
+  </a>
+  <div class="blog-kartica primer">
+    <span class="blog-slika" data-ikona="potrazivanja"></span>
+    <span class="blog-telo"><span class="blog-meta"><b>Potraživanja</b><time datetime="2026-12-15">15. decembar 2026.</time><span>3 min čitanja</span></span>
+    <strong>Limit za kupca: šta znači i zašto je koristan i kada vas odbiju</strong>
+    <span class="blog-izvod">Limit je iznos do kog osiguravač pokriva dug jednog kupca. Uz njega dobijate i procenu da li taj kupac može da plati.</span></span>
+  </div>
+  <div class="blog-kartica primer">
+    <span class="blog-slika" data-ikona="odgovornost"></span>
+    <span class="blog-telo"><span class="blog-meta"><b>Posle štete</b><time datetime="2026-12-08">8. decembar 2026.</time><span>3 min čitanja</span></span>
+    <strong>Prvi dani posle štete: šest koraka koji odlučuju o isplati</strong>
+    <span class="blog-izvod">Šta uraditi odmah, šta ne dirati i u kom roku prijaviti štetu osiguravaču.</span></span>
+  </div>
+  <div class="blog-kartica primer">
+    <span class="blog-slika" data-ikona="prevoz"></span>
+    <span class="blog-telo"><span class="blog-meta"><b>Prevoz robe</b><time datetime="2026-12-01">1. decembar 2026.</time><span>3 min čitanja</span></span>
+    <strong>Roba u prevozu: zašto polisa prevoznika nije dovoljna</strong>
+    <span class="blog-izvod">Odgovornost prevoznika ograničena je po kilogramu, a ne po vrednosti robe. Razliku pokriva samo osiguranje same robe.</span></span>
+  </div>
+</section>
+
+</main>
+
+<main data-view="clanak" hidden>
+<article class="clanak">
+  <header class="clanak-glava">
+    <nav class="mrvice" aria-label="Putanja"><a href="#pocetna">Početna</a><a href="#blog">Blog</a><span>Imovina</span></nav>
+    <h1>Podosiguranje: zašto isplata može biti manja od štete</h1>
+    <p class="blog-meta"><b>Imovina</b><time datetime="2026-12-22">22. decembar 2026.</time><span>4 min čitanja</span></p>
+  </header>
+  <figure class="clanak-slika"><span class="blog-slika" data-ikona="imovina"></span><figcaption>Naslovna slika teksta. Dodajete je u CMS-u, zajedno sa opisom slike.</figcaption></figure>
+  <div class="clanak-telo">
+    <p class="clanak-uvod">Polisa za imovinu često se ugovori jednom i godinama se ne menja. Za to vreme rastu cene materijala, opreme i robe, pa suma iz polise ostaje ispod onoga što imovina danas vredi. To se zove podosiguranje i vidi se tek kada nastane šteta.</p>
+    <h2>Šta je podosiguranje</h2>
+    <p>Imovina je podosigurana kada je suma osiguranja manja od njene stvarne vrednosti. Kada je imovina osigurana na manji iznos, zakon dozvoljava da se i isplata umanji u istoj srazmeri. To važi i kada je sama šteta manja od sume osiguranja.</p>
+    <h2>Primer sa računom</h2>
+    <p>Stovarište građevinskog materijala vredi 120 miliona dinara. Polisa je ugovorena pre šest godina, na 70 miliona, i od tada nije menjana. U požaru izgori roba vredna 30 miliona.</p>
+    <p>Vlasnik očekuje 30 miliona, jer je to manje od 70. Imovina je, međutim, osigurana na 58 odsto vrednosti, pa se u istoj srazmeri obračunava i šteta.</p>
+    <dl class="clanak-racun"><div><dt>Šteta</dt><dd>30.000.000 RSD</dd></div><div><dt>Isplata pre učešća (58%)</dt><dd>17.500.000 RSD</dd></div><div><dt>Učešće u šteti (10%)</dt><dd>1.750.000 RSD</dd></div><div class="zbir"><dt>Osiguravač isplaćuje</dt><dd>15.750.000 RSD</dd></div><div class="minus"><dt>Gubitak vlasnika</dt><dd>14.250.000 RSD</dd></div></dl>
+    <p><small>Firma i iznosi su izmišljeni. Račun je pojednostavljen, tačan iznos zavisi od uslova polise.</small></p>
+    <h2>Kako da proverite svoju polisu</h2>
+    <ul><li>Uporedite sumu osiguranja sa vrednošću zgrada, opreme i zaliha po današnjim cenama.</li><li>Proverite da li su u polisi sve lokacije, uključujući iznajmljene magacine.</li><li>Pogledajte koja je vrednost ugovorena: nabavna vrednost nove stvari ili stvarna vrednost na dan štete.</li></ul>
+    <aside class="clanak-poziv"><div><b>Izračunajte za svoju firmu</b><p>Na strani o osiguranju imovine unesite svoje iznose i odmah vidite koliku isplatu možete da očekujete.</p></div><a class="dugme glavno" href="#imovina">Otvorite kalkulator</a></aside>
+    <h2>Zaključak</h2>
+    <p>Pitanje nije samo da li je imovina osigurana, već i na koji iznos. Sumu osiguranja vredi proveriti jednom godišnje i posle svake veće nabavke.</p>
+  </div>
+  <footer class="clanak-dno"><div><b>Želite da znate gde je vaša firma izložena?</b><p>Iz izveštaja koje ste već predali APR-u pripremamo procenu na dve do tri strane. Besplatno.</p></div><a class="dugme glavno" href="#zahtev">Brza procena rizika</a></footer>
+</article>
+<section class="blog-jos"><h2>Pročitajte i ovo</h2><div class="blog-spisak">
+  <div class="blog-kartica primer"><span class="blog-slika" data-ikona="potrazivanja"></span><span class="blog-telo"><span class="blog-meta"><b>Potraživanja</b><time>15. decembar 2026.</time></span><strong>Limit za kupca: šta znači i zašto je koristan i kada vas odbiju</strong></span></div>
+  <div class="blog-kartica primer"><span class="blog-slika" data-ikona="prevoz"></span><span class="blog-telo"><span class="blog-meta"><b>Prevoz robe</b><time>1. decembar 2026.</time></span><strong>Roba u prevozu: zašto polisa prevoznika nije dovoljna</strong></span></div>
+</div></section>
+</main>
+
+<main data-view="cms" hidden>
+<section class="cms-vrh"><div><span class="ured-oznaka">CMS</span><h1 id="cms-naslov">Posećenost</h1></div><div class="ured-dugmad"><a href="#pocetna" id="cms-pogledaj" hidden>Pogledajte stranu</a><button type="button" class="dugme glavno" id="cms-sacuvaj">Sačuvajte izmene</button></div></section>
+<section class="cms-okvir">
+  <aside class="cms-meni" aria-label="Delovi sajta"><div class="cms-grupa"><b>Pregled</b><button type="button" data-p="posecenost">Posećenost</button><button type="button" data-p="zahtevi">Zahtevi za procenu</button></div><div class="cms-grupa"><b>Strane sajta</b><button type="button" data-p="s:pocetna">Početna</button><button type="button" data-p="s:potrazivanja">Osiguranje potraživanja</button><button type="button" data-p="s:osiguranja">Ostala osiguranja, pregled</button><button type="button" data-p="s:imovina">Imovina</button><button type="button" data-p="s:masine">Mašine i oprema</button><button type="button" data-p="s:kasko">Kasko</button><button type="button" data-p="s:ao">Autoodgovornost</button><button type="button" data-p="s:prevoz">Prevoz robe</button><button type="button" data-p="s:nezgoda">Nezgoda zaposlenih</button><button type="button" data-p="s:zdravstveno">Dobrovoljno zdravstveno</button><button type="button" data-p="s:odgovornost">Odgovornost iz delatnosti</button><button type="button" data-p="s:steta">Posle štete</button></div><div class="cms-grupa"><b>Blog</b><button type="button" data-p="blog-spisak">Tekstovi</button><button type="button" data-p="blog-novi">Novi tekst</button></div><div class="cms-grupa"><b>Zajednički delovi</b><button type="button" data-p="forma">Forma za procenu</button><button type="button" data-p="meni">Meni i dno strane</button><button type="button" data-p="seo">Podešavanja i SEO</button></div></aside>
+  <div class="cms-desno">
+    <p class="ured-poruka" id="u-poruka" hidden></p>
+    <div data-panel="posecenost">
+      <div class="mer-traka"><p class="mer-primer"><b>Primer podataka.</b> Pravi brojevi počinju da se beleže kad sajt bude javan.</p><div class="mer-period" role="group" aria-label="Period"><button type="button" data-dana="7">7 dana</button><button type="button" data-dana="30" class="tu">30 dana</button><button type="button" data-dana="90">90 dana</button></div></div>
+      <div class="mer-kartice" id="mer-kartice"></div>
+      <div class="cms-kutija"><h2>Posećenost po stranama</h2><p class="cms-uput">Broj otvaranja svake strane i koliki je to deo ukupnih poseta.</p><div class="mer-lista" id="mer-strane"></div></div>
+      <div class="cms-kutija"><h2>Kalkulatori, po osiguranju</h2><p class="cms-uput">Koliko posetilaca je otvorilo stranu, koliko ih je promenilo bar jedan iznos u kalkulatoru i koliko ih je posle toga zatražilo procenu.</p><div class="mer-tabela"><table><thead><tr><th>Kalkulator</th><th>Otvorilo stranu</th><th>Probalo kalkulator</th><th>Udeo</th><th>Zatražilo procenu</th></tr></thead><tbody id="mer-kalk"></tbody></table></div></div>
+    </div>
+    <div data-panel="strana" hidden><p class="cms-uput" id="cms-strana-uput"></p><div id="cms-polja"></div></div>
+    <div data-panel="zahtevi" hidden><div class="cms-kutija"><h2>Zahtevi za procenu</h2><p class="cms-uput">Sve što stigne sa forme za procenu: matični broj, e-pošta, telefon, poruka i dokumenti.</p><div id="cms-zahtevi"><p class="cms-uput">Još nema zahteva. Kada neko pošalje formu za procenu, pojaviće se ovde.</p></div></div></div>
+    <div data-panel="blog-spisak" hidden>
+      <div class="cms-kutija"><h2>Tekstovi na blogu</h2><p class="cms-uput">Objavljeni tekstovi i nacrti. Klik na "Novi tekst" u meniju otvara unos.</p>
+      <div class="mer-tabela"><table><thead><tr><th>Naslov</th><th>Kategorija</th><th>Datum</th><th>Stanje</th><th>Čitanja</th></tr></thead><tbody><tr><td>Podosiguranje: zašto isplata može biti manja od štete</td><td>Imovina</td><td>22. 12. 2026.</td><td><span class="cms-stanje ok">Objavljen</span></td><td>176</td></tr><tr><td>Limit za kupca: šta znači i zašto je koristan i kada vas odbiju</td><td>Potraživanja</td><td>15. 12. 2026.</td><td><span class="cms-stanje">Nacrt</span></td><td>0</td></tr><tr><td>Prvi dani posle štete: šest koraka koji odlučuju o isplati</td><td>Posle štete</td><td>8. 12. 2026.</td><td><span class="cms-stanje">Nacrt</span></td><td>0</td></tr><tr><td>Roba u prevozu: zašto polisa prevoznika nije dovoljna</td><td>Prevoz robe</td><td>1. 12. 2026.</td><td><span class="cms-stanje">Nacrt</span></td><td>0</td></tr></tbody></table></div></div>
+    </div>
+    <div data-panel="blog-novi" hidden><div class="ured">
+  <div class="ured-glavno">
+    <label class="ured-polje"><span>Naslov</span><input type="text" id="u-naslov" maxlength="120" value="Podosiguranje: zašto isplata može biti manja od štete"></label>
+    <div class="ured-polje"><span>Adresa teksta</span><div class="ured-adresa"><i>riskbridge.rs/blog/</i><input type="text" id="u-adresa" maxlength="80"></div><small>Popunjava se sama iz naslova, bez naših slova i razmaka. Možete da je promenite.</small></div>
+    <div class="ured-polje"><span>Naslovna slika</span>
+      <label class="prilog ured-slika" for="u-slika"><input type="file" id="u-slika" class="skriven" accept="image/*"><img id="u-slika-prikaz" alt="" hidden><b>Dodajte sliku</b><small>JPG, PNG ili WebP. Sajt je sam smanjuje i pravi verziju za telefon.</small></label>
+      <label class="ured-polje ured-alt"><span>Opis slike</span><input type="text" id="u-alt" maxlength="140" placeholder="Na primer: Izgorelo stovarište građevinskog materijala"><small>Čitaju ga pretraživači i čitači ekrana.</small></label>
+    </div>
+    <div class="ured-polje"><span>Tekst</span>
+      <div class="ured-alati" role="toolbar" aria-label="Oblikovanje teksta"><button type="button" data-k="h2">Podnaslov</button><button type="button" data-k="h3">Manji podnaslov</button><button type="button" data-k="bold"><b>Podebljano</b></button><button type="button" data-k="ul">Lista</button><button type="button" data-k="link">Link</button><button type="button" data-k="slika">Slika</button><input type="file" id="u-slika-tekst" class="skriven" accept="image/*"></div>
+      <div class="ured-tekst" id="u-tekst" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Tekst"><p>Polisa za imovinu često se ugovori jednom i godinama se ne menja. Za to vreme rastu cene materijala, opreme i robe, pa suma iz polise ostaje ispod onoga što imovina danas vredi.</p><h2>Šta je podosiguranje</h2><p>Imovina je podosigurana kada je suma osiguranja manja od njene stvarne vrednosti.</p></div>
+    </div>
+  </div>
+  <aside class="ured-strana">
+    <div class="ured-kutija"><b>Objava</b>
+      <label class="ured-polje"><span>Kategorija</span><select id="u-kat"><option>Imovina</option><option>Potraživanja</option><option>Vozila i prevoz</option><option>Zaposleni</option><option>Odgovornost</option><option>Posle štete</option></select></label>
+      <label class="ured-polje"><span>Datum objave</span><input type="date" id="u-datum" value="2026-12-29"></label><div class="ured-dugmad" style="margin-top:1rem"><button type="button" class="dugme" data-ured="nacrt">Sačuvajte nacrt</button><button type="button" class="dugme glavno" data-ured="objavi">Objavite</button></div>
+    </div>
+    <div class="ured-kutija"><b>Za pretraživače</b>
+      <label class="ured-polje"><span>SEO naslov <output id="u-seo-n-br"></output></span><input type="text" id="u-seo-n" maxlength="90"></label>
+      <label class="ured-polje"><span>Opis za pretraživače <output id="u-seo-o-br"></output></span><textarea id="u-seo-o" rows="3" maxlength="220">Šta je podosiguranje imovine i zašto isplata može biti manja od štete. Primer sa računom i tri provere za vašu polisu.</textarea></label>
+      <div class="ured-gugl" aria-label="Prikaz u pretrazi"><span id="g-adresa"></span><strong id="g-naslov"></strong><p id="g-opis"></p></div>
+    </div>
+    <div class="ured-kutija"><b>Provera pre objave</b><ul class="ured-provera" id="u-provera"></ul></div>
+  </aside>
+</div></div>
+    <div data-panel="seo" hidden>
+      <div class="cms-kutija"><h2>Adresa i osnovni podaci</h2>
+        <label class="ured-polje"><span>Adresa sajta</span><input type="text" value="https://riskbridge.rs"><small>Menja se na jednom mestu, a sajt je koristi u linkovima, mapi sajta i podacima za pretraživače.</small></label>
+        <label class="ured-polje"><span>Naziv sajta</span><input type="text" value="Risk Bridge"></label>
+        <label class="ured-polje"><span>Opis sajta za pretraživače</span><textarea rows="3">Osiguranje potraživanja za firme i besplatna procena rizika: koliko bi vas koštao kupac koji ne plati.</textarea></label>
+      </div>
+      <div class="cms-kutija"><h2>Kontakt i obavezni podaci</h2>
+        <label class="ured-polje"><span>Zastupnik u osiguranju</span><input type="text" placeholder="Ime i prezime"></label>
+        <label class="ured-polje"><span>Osiguravajuća društva</span><input type="text" placeholder="Nazivi društava koja zastupate"></label>
+        <label class="ured-polje"><span>E-pošta na koju stižu zahtevi</span><input type="text" placeholder="adresa@riskbridge.rs"></label>
+        <label class="ured-polje"><span>Telefon</span><input type="text"></label>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dno">
+  <div class="stubovi">
+    <div><a class="znak" href="#pocetna">Risk Bridge</a><p>Besplatna procena rizika iz izveštaja koje je firma već predala APR-u.</p></div>
+    <div><b>Osiguranja</b><a href="#potrazivanja">Potraživanja</a><a href="#imovina">Imovina</a><a href="#masine">Mašine i oprema</a><a href="#kasko">Kasko</a><a href="#ao">Autoodgovornost</a></div>
+    <div><b>&nbsp;</b><a href="#prevoz">Prevoz robe</a><a href="#nezgoda">Nezgoda zaposlenih</a><a href="#zdravstveno">Dobrovoljno zdravstveno</a><a href="#odgovornost">Odgovornost iz delatnosti</a></div>
+    <div><b>Korisno</b><a href="#steta">Kad se desi šteta</a><a href="#blog">Blog</a><a href="#zahtev">Brza procena rizika</a></div>
+  </div>
+  <p>Procene su informativne i ne predstavljaju ponudu osiguranja.</p>
+</footer>
+<script src="uzivo.js"></script>
+<script src="pregled.js"></script>
+
+</body>
+</html>
