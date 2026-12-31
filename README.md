@@ -8,3 +8,5 @@ Javni sajt. Radi na Cloudflare Pages, besplatan paket.
 
 Podešavanje u Cloudflare-u: bez komande za izgradnju, izlazni folder `public`, D1 veza `DB`.
 CMS je na adresi `/#cms`. Pri prvom ulasku bira se lozinka.
+
+Poslednje postavljanje: 31.12.2026.
