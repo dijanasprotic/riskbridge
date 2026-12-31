@@ -1,0 +1,8 @@
+{
+  // Koristi se samo kada se sajt postavlja kao Cloudflare Worker. Pages projekat ovaj fajl preskače.
+  "name": "riskbridge",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "riskbridge" }]
+}
