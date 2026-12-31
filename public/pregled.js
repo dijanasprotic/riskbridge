@@ -1,14 +1,13 @@
 // Samo za pregled novog izgleda: prebacuje strane po adresi posle znaka #, računa tabele i ne šalje formu.
 (function () {
-  var STRANE = ['pocetna', 'potrazivanja', 'osiguranja', 'steta', 'imovina', 'masine', 'kasko', 'ao', 'prevoz', 'nezgoda', 'zdravstveno', 'odgovornost', 'blog', 'clanak', 'cms'];
+  var STRANE = ['pocetna', 'potrazivanja', 'osiguranja', 'steta', 'imovina', 'masine', 'kasko', 'ao', 'prevoz', 'nezgoda', 'zdravstveno', 'odgovornost', 'blog', 'clanak', 'cms', 'zahtev'];
   var VRSTE = ['imovina', 'masine', 'kasko', 'ao', 'prevoz', 'nezgoda', 'zdravstveno', 'odgovornost'];
   var broj = function (n) { return (n < 0 ? '\u2212' : '') + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.'); };
   var mil = function (n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' mlrd.' : n >= 1e5 ? broj(n / 1000) + ' mil.' : (n / 1000).toFixed(1).replace('.', ',') + ' mil.'; };
 
   function pokazi() {
     var h = location.hash.replace('#', '') || 'pocetna', cilj = null, strana = h;
-    if (h === 'zahtev') { strana = 'pocetna'; cilj = 'zahtev'; }
-    else if (h.indexOf('clanak/') === 0) strana = 'clanak';
+    if (h.indexOf('clanak/') === 0) strana = 'clanak';
     else if (STRANE.indexOf(h) < 0) strana = 'pocetna';
     document.querySelectorAll('main').forEach(function (m) { m.hidden = m.dataset.view !== strana; });
     document.querySelectorAll('.glavni [data-v]').forEach(function (a) { a.classList.toggle('tu', a.dataset.v === strana || (a.dataset.v === 'osiguranja' && VRSTE.indexOf(strana) >= 0) || (a.dataset.v === 'blog' && strana === 'clanak')); });

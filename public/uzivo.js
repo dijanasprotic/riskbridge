@@ -15,7 +15,7 @@
   };
   var MESECI = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
   var datum = function (d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? +m[3] + '. ' + MESECI[+m[2] - 1] + ' ' + m[1] + '.' : ''; };
-  var IMENA = { pocetna: 'Početna', potrazivanja: 'Osiguranje potraživanja', osiguranja: 'Ostala osiguranja, pregled', imovina: 'Imovina', masine: 'Mašine i oprema', kasko: 'Kasko', ao: 'Autoodgovornost', prevoz: 'Prevoz robe', nezgoda: 'Nezgoda zaposlenih', zdravstveno: 'Dobrovoljno zdravstveno', odgovornost: 'Odgovornost iz delatnosti', steta: 'Posle štete', blog: 'Blog' };
+  var IMENA = { pocetna: 'Početna', potrazivanja: 'Osiguranje potraživanja', osiguranja: 'Ostala osiguranja, pregled', imovina: 'Imovina', masine: 'Mašine i oprema', kasko: 'Kasko', ao: 'Autoodgovornost', prevoz: 'Prevoz robe', nezgoda: 'Nezgoda zaposlenih', zdravstveno: 'Dobrovoljno zdravstveno', odgovornost: 'Odgovornost iz delatnosti', steta: 'Posle štete', blog: 'Blog', zahtev: 'Forma za procenu' };
   var KALK = ['pocetna', 'potrazivanja', 'kasko', 'imovina', 'ao', 'odgovornost', 'prevoz', 'nezgoda', 'masine', 'zdravstveno'];
   var admin = function () { try { return localStorage.getItem('rb-admin') === '1'; } catch (e) { return false; } };
   var poruka = function (t, veza) {
@@ -56,7 +56,6 @@
   // ---------- merenje ----------
   var stranaSada = function () {
     var h = location.hash.replace('#', '') || 'pocetna';
-    if (h === 'zahtev') return 'pocetna';
     if (h.indexOf('clanak') === 0) return 'clanak';
     return IMENA[h] ? h : h === 'cms' ? 'cms' : 'pocetna';
   };
@@ -258,7 +257,7 @@
       }).catch(function (x) { p.textContent = x.message; }).then(function () { p.hidden = false; d.disabled = false; });
     },
     start: function () {
-      document.querySelectorAll('main[data-view]').forEach(function (m) { if (IMENA[m.dataset.view] && m.dataset.view !== 'blog') obelezi(m.dataset.view, m, m.dataset.view === 'pocetna' ? '.upit' : null); });
+      document.querySelectorAll('main[data-view]').forEach(function (m) { if (IMENA[m.dataset.view] && m.dataset.view !== 'blog' && m.dataset.view !== 'zahtev') obelezi(m.dataset.view, m, m.dataset.view === 'pocetna' ? '.upit' : null); });
       seoPolja().forEach(function (u, i) { u.__o = u.value; u.__k = 'seo|' + i; polja[u.__k] = u; u.addEventListener('input', function (e) { if (e.isTrusted) { RB.izmena(u, u.value); g('cms-sacuvaj').classList.add('ima'); } }); });
       obelezi('forma', document.querySelector('.upit')); obelezi('meni', document.querySelector('.vrh')); obelezi('dno', document.querySelector('.dno'));
       try { izmene = JSON.parse(localStorage.getItem('rb-izmene') || '{}'); primeni(izmene); } catch (e) {}

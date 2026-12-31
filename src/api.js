@@ -14,7 +14,7 @@ const TABELE = [
 ];
 let spremno = false;
 const OTISAK_ALATA = '8ab449ce597ec678ad7d6ffc463f48fa5ad03ada91c6faa1955d4ce1331a1740';
-const STRANE = ['pocetna', 'potrazivanja', 'osiguranja', 'steta', 'imovina', 'masine', 'kasko', 'ao', 'prevoz', 'nezgoda', 'zdravstveno', 'odgovornost', 'blog', 'clanak'];
+const STRANE = ['pocetna', 'potrazivanja', 'osiguranja', 'steta', 'imovina', 'masine', 'kasko', 'ao', 'prevoz', 'nezgoda', 'zdravstveno', 'odgovornost', 'blog', 'clanak', 'zahtev'];
 const ROBOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python|facebookexternalhit/i;
 
 const json = (o, status = 200, zaglavlja = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...zaglavlja } });
