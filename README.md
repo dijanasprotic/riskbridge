@@ -10,3 +10,4 @@ Podešavanje u Cloudflare-u: bez komande za izgradnju, izlazni folder `public`, 
 CMS je na adresi `/#cms`. Pri prvom ulasku bira se lozinka.
 
 Poslednje postavljanje: 31.12.2026.
+Postavljanje pokrenuto ponovo.
