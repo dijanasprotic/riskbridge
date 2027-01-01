@@ -237,7 +237,7 @@
       return izlaz;
     };
     var PODACI = {
-      strane: [['Početna', 1284], ['Osiguranje potraživanja', 612], ['Kasko', 341], ['Imovina', 298], ['Ostala osiguranja, pregled', 203], ['Autoodgovornost', 187], ['Blog', 176], ['Posle štete', 152], ['Odgovornost iz delatnosti', 143], ['Prevoz robe', 121], ['Nezgoda zaposlenih', 96], ['Mašine i oprema', 88], ['Dobrovoljno zdravstveno', 84]],
+      strane: [['Početna', 1284], ['Osiguranje potraživanja', 612], ['Kasko', 341], ['Imovina', 298], ['Ostala osiguranja, pregled', 203], ['Autoodgovornost', 187], ['Blog', 176], ['Postupak u slučaju štete', 152], ['Odgovornost iz delatnosti', 143], ['Prevoz robe', 121], ['Nezgoda zaposlenih', 96], ['Mašine i oprema', 88], ['Dobrovoljno zdravstveno', 84]],
       kalk: [['Početna: kupac koji ne plati', 1284, 402, 31], ['Potraživanja', 612, 268, 24], ['Kasko', 341, 171, 9], ['Imovina', 298, 122, 8], ['Autoodgovornost', 187, 58, 2], ['Odgovornost iz delatnosti', 143, 49, 3], ['Prevoz robe', 121, 44, 2], ['Nezgoda zaposlenih', 96, 31, 1], ['Mašine i oprema', 88, 27, 1], ['Dobrovoljno zdravstveno', 84, 22, 1]]
     };
     var dan = function (pre) { var d = new Date(Date.now() - pre * 864e5); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };

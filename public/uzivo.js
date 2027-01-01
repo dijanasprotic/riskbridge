@@ -15,7 +15,7 @@
   };
   var MESECI = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
   var datum = function (d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? +m[3] + '. ' + MESECI[+m[2] - 1] + ' ' + m[1] + '.' : ''; };
-  var IMENA = { pocetna: 'Početna', potrazivanja: 'Osiguranje potraživanja', osiguranja: 'Ostala osiguranja, pregled', imovina: 'Imovina', masine: 'Mašine i oprema', kasko: 'Kasko', ao: 'Autoodgovornost', prevoz: 'Prevoz robe', nezgoda: 'Nezgoda zaposlenih', zdravstveno: 'Dobrovoljno zdravstveno', odgovornost: 'Odgovornost iz delatnosti', steta: 'Posle štete', blog: 'Blog', zahtev: 'Forma za procenu' };
+  var IMENA = { pocetna: 'Početna', potrazivanja: 'Osiguranje potraživanja', osiguranja: 'Ostala osiguranja, pregled', imovina: 'Imovina', masine: 'Mašine i oprema', kasko: 'Kasko', ao: 'Autoodgovornost', prevoz: 'Prevoz robe', nezgoda: 'Nezgoda zaposlenih', zdravstveno: 'Dobrovoljno zdravstveno', odgovornost: 'Odgovornost iz delatnosti', steta: 'Postupak u slučaju štete', blog: 'Blog', zahtev: 'Forma za procenu' };
   var KALK = ['pocetna', 'potrazivanja', 'kasko', 'imovina', 'ao', 'odgovornost', 'prevoz', 'nezgoda', 'masine', 'zdravstveno'];
   var admin = function () { try { return localStorage.getItem('rb-admin') === '1'; } catch (e) { return false; } };
   var poruka = function (t, veza) {
